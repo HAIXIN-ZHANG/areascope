@@ -39,7 +39,7 @@ When a browser test fails, open the run's `playwright-failure` artifact within s
 2. Open **Actions → Release → Run workflow**. Select `main`, enter a new stable version such as `v1.0.1` and leave **Publish** unchecked. This read-only run verifies the version, the latest eligible CI run for the exact commit, and both hashes. It creates no tag or release.
 3. Inspect the run summary. Try the downloaded demo offline and check that it contains only fictional homes. Confirm the commit and hashes. If `main` changes, repeat the dry run.
 4. Run **Release** again for that version and check **Publish**. Only the publication job has write access. It rechecks the files and branch tip, creates a draft, verifies downloads and then publishes the release. The workflow also checks the published downloads. It never builds or executes the downloaded HTML.
-5. If a run fails, inspect the log and the Releases page before retrying. A failure after upload can leave a draft. A failure after publication can leave a live release. Never overwrite a published tag. Use a newer version for a correction.
+5. If a run fails, inspect the log and the Releases page before retrying. If the failed upload left a draft, confirm it belongs to that run and delete it before retrying the same version. A failure after publication can leave a live release. Never overwrite a published tag. Use a newer version for a correction.
 
 To verify locally, download both HTML files and the checksum file from the same automated release. Run `shasum -a 256 -c SHA256SUMS` in that directory. The manually published v1.0.0 predates the checksum file.
 
