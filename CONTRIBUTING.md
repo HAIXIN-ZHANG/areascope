@@ -29,7 +29,19 @@ pnpm e2e
 
 Skip the browser installation when the matching Chromium build is available. `pnpm check` builds the production app. Playwright starts that build on loopback port 3187 and tests both generated HTML files. Stop any other server on that port before running the suite.
 
-The [CI workflow](.github/workflows/ci.yml) runs **Check** and **Browser workflows** independently on pull requests to `main`, pushes to `main` and manual runs. Each job builds from a fresh checkout. A passing local test run and a passing GitHub Actions run are separate pieces of evidence.
+The [CI workflow](.github/workflows/ci.yml) runs on pull requests to `main`, pushes to `main` and manual runs. **Check** runs the source checks from `pnpm check`. **Browser workflows** builds the production app once, runs Playwright and checks the [portable file budgets](docs/VERIFICATION.md#offline-files) with `pnpm verify:portable`. Both jobs use the locked dependencies.
+
+When a browser test fails, open the run's `playwright-failure` artifact within seven days. Inspect the HTML report, screenshot and trace. Open a downloaded trace locally with `pnpm exec playwright show-trace path/to/trace.zip`. Use only fictional records in tests.
+
+## Publish a release
+
+1. Wait for both jobs of **CI** on the intended `main` commit. The browser job uploads the tested HTML files and `SHA256SUMS` as `areascope-<commit>` for 14 days. If the artifact expired, run **CI** again on `main`.
+2. Open **Actions → Release → Run workflow**. Select `main`, enter a new stable version such as `v1.0.1` and leave **Publish** unchecked. This read-only run verifies the version, the latest eligible CI run for the exact commit, and both hashes. It creates no tag or release.
+3. Inspect the run summary. Try the downloaded demo offline and check that it contains only fictional homes. Confirm the commit and hashes. If `main` changes, repeat the dry run.
+4. Run **Release** again for that version and check **Publish**. Only the publication job has write access. It rechecks the files and branch tip, creates a draft, verifies downloads and then publishes the release. The workflow also checks the published downloads. It never builds or executes the downloaded HTML.
+5. If a run fails, inspect the log and the Releases page before retrying. A failure after upload can leave a draft. A failure after publication can leave a live release. Never overwrite a published tag. Use a newer version for a correction.
+
+To verify locally, download both HTML files and the checksum file from the same automated release. Run `shasum -a 256 -c SHA256SUMS` in that directory. The manually published v1.0.0 predates the checksum file.
 
 ## Repository administration
 
