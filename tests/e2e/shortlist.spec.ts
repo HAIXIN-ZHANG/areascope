@@ -844,3 +844,21 @@ test("saving a note after a tap keeps the details scroll position", async ({ pag
   expect(Math.abs(after - before)).toBeLessThanOrEqual(2);
   await expect(page.locator("main h1")).not.toBeFocused();
 });
+
+test("an updated dash range shows both endpoints without a delta", async ({ page }) => {
+  await page.goto("/");
+  await button(page, "Add property").click();
+  await page.getByLabel("Address or nickname").fill("Test cottage");
+  await page.getByLabel("Suburb", { exact: true }).fill("Perth");
+  await page.getByLabel("Guide · AUD").fill("760000");
+  await button(page, "Save property").click();
+  await button(page, "Update price").click();
+  await page.getByLabel("Excerpt or observation").fill("Now $750,000 - $800,000");
+  await page.getByRole("radio", { name: "$750,000" }).check();
+  await page.getByRole("radio", { name: "This is a new guide" }).check();
+  await button(page, "Review update").click();
+  await button(page, "Approve update").click();
+  await expect(page.locator(".guide")).toContainText("$750,000");
+  await expect(page.getByTestId("guide-range")).toContainText("$750,000 - $800,000");
+  await expect(page.getByTestId("delta")).toHaveCount(0);
+});

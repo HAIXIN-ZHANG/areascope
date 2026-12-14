@@ -38,13 +38,12 @@ export function priceRange(text) {
       const join = text.slice(last.end, token.start).trim();
       const before = text.slice(0, last.start);
       const prefix = before.match(/\bbetween\s*$/i);
-      const change = /\b(?:from|reduced|dropped|increased|changed|was|now)\s*[:-]?\s*$/i.test(
-        before
-      );
+      const toRange =
+        /^to$/i.test(join) &&
+        !/\b(?:from|reduced|dropped|increased|changed|was|now)\s*[:-]?\s*$/i.test(before);
       if (
         token.value > last.value &&
-        !change &&
-        (/^(?:[-–—]|to)$/i.test(join) || (prefix && /^and$/i.test(join)))
+        (/^[-–—]$/.test(join) || toRange || (prefix && /^and$/i.test(join)))
       ) {
         return text.slice(prefix?.index ?? last.start, token.end);
       }

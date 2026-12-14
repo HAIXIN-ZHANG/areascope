@@ -1,5 +1,5 @@
 import { initial } from "./demo";
-import { amounts, isRange, matchesGuide } from "./claims.mjs";
+import { amounts, isRange, matchesGuide, priceRange } from "./claims.mjs";
 import {
   priceHistory,
   guideChangeCount,
@@ -383,9 +383,17 @@ it.each([
   "$750k-$800k",
   "between $750,000 and $800,000",
   "705k–725k",
-  "705k—725k"
+  "705k—725k",
+  "Now $750,000 - $800,000",
+  "From $750,000 - $800,000",
+  "Price update: now $750k–$800k",
+  "Was $720,000. Now $750,000 — $800,000"
 ])("recognizes an increasing price range: %s", (quote) => {
   expect(isRange(quote)).toBe(true);
+});
+
+it("extracts only the current range after an earlier price", () => {
+  expect(priceRange("Was $720,000. Now $750,000 - $800,000")).toBe("$750,000 - $800,000");
 });
 
 it("follows a voided correction to the original figure across reload", () => {
