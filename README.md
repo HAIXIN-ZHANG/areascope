@@ -1,25 +1,29 @@
 # AreaScope
 
-**A private, offline-first notebook for Perth home buyers.** Keep the original price quote, plan inspections and track what you still need to ask.
+**An offline notebook for Perth home buyers.** Take the original quotes, inspection notes and unanswered questions with you to the next home open.
+
+An agent corrects a price from **$785,000 to $775,000**. A simple price history can make that look like a $10,000 discount. AreaScope keeps the original message and shows which figure the agent corrected.
 
 ## Try it without installing
 
-[Download AreaScope-Demo.html](https://github.com/HAIXIN-ZHANG/property-tracker/releases/latest/download/AreaScope-Demo.html) and open the file directly in your browser. It contains three fictional homes and works offline. The link becomes available when the first release containing this file is published. Until then, use the video or run the demo locally.
+[Download AreaScope-Demo.html](https://github.com/HAIXIN-ZHANG/property-tracker/releases/latest/download/AreaScope-Demo.html) and open the file in a desktop browser. Explore three fictional homes offline. No account is required.
 
-[Run locally](#run-locally) · [Mobile view](docs/screenshots/today.png) · [How it works](docs/WORKSPACE.md) · [Browser tests](tests/e2e/shortlist.spec.ts) · [CI runs](https://github.com/HAIXIN-ZHANG/property-tracker/actions/workflows/ci.yml)
+[Start your own shortlist](https://github.com/HAIXIN-ZHANG/property-tracker/releases/latest/download/AreaScope.html) · [Release notes](https://github.com/HAIXIN-ZHANG/property-tracker/releases/latest) · [Watch the one-minute demo](docs/media/demo.webm)
+
+The personal file stores data in your browser. Export a backup before moving it or clearing browser data.
+
+[Run locally](#run-locally) · [How it works](docs/WORKSPACE.md) · [Browser tests](tests/e2e/shortlist.spec.ts) · [CI runs](https://github.com/HAIXIN-ZHANG/property-tracker/actions/workflows/ci.yml)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/media/showcase-dark.png" />
   <img src="docs/media/showcase.png" alt="AreaScope shows the same unresolved parking question in the desktop shortlist and the mobile inspection plan." />
 </picture>
 
-[Desktop detail](docs/screenshots/shortlist.png) · [Chinese interface](docs/screenshots/shortlist-zh.png) · [Watch the demo (WebM)](docs/media/demo.webm)
+[Desktop detail](docs/screenshots/shortlist.png) · [Chinese interface](docs/screenshots/shortlist-zh.png) · [中文界面](docs/screenshots/shortlist-zh.png)
 
-## Was that a price cut?
+## Try the Wattle Lane inspection
 
-An agent writes **$775,000** after quoting **$785,000** yesterday. The email calls it a correction. It also says the driveway is shared, while the brochure promises an exclusive car bay. What should you ask at the inspection?
-
-Follow this example in the demo file or at `http://localhost:3000/demo` after starting the app.
+The same email says the driveway is shared and there is no exclusive bay. The brochure promises one. Open **14 Wattle Lane** in the demo to see how the two claims affect the next visit.
 
 1. **Check the source.** Select the crossed-out $785,000 on the Wattle Lane timeline. The original wording is still available. The correction names its original figure. If you void that source, the app compares the new figure with the previous valid guide.
 2. **Keep the disagreement open.** Choose **Ask** beside the car bay question. Copy the draft and mark it as asked. The conflict remains visible while you wait. The app sends nothing.
@@ -62,7 +66,9 @@ For an offline copy, run `pnpm portable` and open the generated HTML directly in
 
 Buyers bring their own listings. AreaScope keeps quotes and questions together. It does not scrape listings, estimate value, verify title rights or sync across devices. Without Web Locks, simultaneous writes can still race.
 
-The [pilot](docs/archive/discovery/PILOT_VALIDATION.md) found that a chat and a spreadsheet could recover the same evidence. The [next trial](docs/archive/TODO.md#two-listing-trial) asks buyers to compare both approaches across two visits.
+The project began as a suburb explorer. In a [pilot with fictional records](docs/archive/discovery/PILOT_VALIDATION.md), a spreadsheet and chat could also recover the original quote. That left a more specific question. When a buyer walks into the next inspection, can they spot what still needs checking?
+
+The notebook puts unresolved conflicts first and keeps them visible after the buyer asks for clarification. The [proposed two-listing trial](docs/archive/TODO.md#two-listing-trial) would measure whether that helps enough to justify the time spent entering evidence. No time saving has been established.
 
 The earlier suburb explorer at `http://localhost:3000/areas` remains a read-only sample in the web build.
 
