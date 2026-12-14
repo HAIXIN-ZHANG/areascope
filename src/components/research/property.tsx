@@ -49,7 +49,7 @@ export function Property({
       <div
         className={css({ overflowY: { md: "auto" }, px: { lg: "space4" }, pb: { lg: "space4" } })}
       >
-        <section className={cx(s.stack, css({ gap: "space16" }))}>
+        <section className={cx(s.stack, css({ gap: "space16", mdDown: { gap: "space8" } }))}>
           <div className={s.split}>
             <small className={s.metadata}>
               <span>{term(home.stage)}</span>
@@ -91,7 +91,13 @@ export function Property({
             <div
               className={cx(
                 s.wrap,
-                css({ bg: "accent-soft", color: "accent", rounded: "sheet", p: "space12" })
+                css({
+                  bg: "accent-soft",
+                  color: "accent",
+                  rounded: "sheet",
+                  p: "space12",
+                  mdDown: { py: "space8" }
+                })
               )}
             >
               {home.nextOpen && (
