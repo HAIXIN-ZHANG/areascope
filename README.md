@@ -73,4 +73,4 @@ pnpm check
 pnpm e2e
 ```
 
-The first command checks formatting, lint, types and Jest tests, then builds the app. The second uses Chromium to test the production server and offline files. See [browser setup and PR guidance](CONTRIBUTING.md) and the [design verification report](docs/reviews/DESIGN_CHANGES_REPORT.md).
+The first command checks formatting, lint, types and Jest tests, then builds the app. The second uses Chromium to test the production server and offline files. See [browser setup and PR guidance](CONTRIBUTING.md), [verification coverage](docs/VERIFICATION.md) and the [design verification report](docs/reviews/DESIGN_CHANGES_REPORT.md).

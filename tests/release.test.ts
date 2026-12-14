@@ -7,7 +7,8 @@ test("public review files exclude private drafts and personal identifiers", () =
     readdirSync("docs/reviews")
       .filter((name) => !name.startsWith("."))
       .sort()
-  ).toEqual(["CODEX_IMPLEMENTATION_REPORT.md", "DESIGN_CHANGES_REPORT.md"]);
+  ).toEqual(["DESIGN_CHANGES_REPORT.md"]);
+  expect(statSync("docs/VERIFICATION.md").isFile()).toBe(true);
   const ignored = readFileSync(".gitignore", "utf8").split("\n");
   expect(ignored).toEqual(expect.arrayContaining([".private/", "dist"]));
   const scan = spawnSync("git", ["grep", "-lE", "[/]Users/|@(go1|gmail)[.]com", "--"], {
@@ -27,4 +28,18 @@ test("README offers a browser download and a local WebM poster without localhost
   expect(readme).toContain("](docs/media/demo-poster.png)](docs/media/demo.webm)");
   for (const file of ["docs/media/demo-poster.png", "docs/media/demo.webm", "public/og.png"])
     expect(statSync(file).size).toBeGreaterThan(0);
+});
+
+test("public guides keep internal workflow terms out of buyer documentation", () => {
+  for (const file of [
+    "README.md",
+    "docs/VERIFICATION.md",
+    "docs/WORKSPACE.md",
+    "docs/DECISIONS.md",
+    "docs/reviews/DESIGN_CHANGES_REPORT.md"
+  ]) {
+    expect(readFileSync(file, "utf8")).not.toMatch(
+      /prompt|codex|claude|AI_PHASE|HISTORY_PREP|closeout/i
+    );
+  }
 });
