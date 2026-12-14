@@ -808,3 +808,39 @@ test("evidence links open for a single source and disappear after voiding it", a
   await expect(dialog.getByText("Link evidence")).toHaveCount(0);
   await expect(dialog.getByRole("checkbox")).toHaveCount(0);
 });
+
+test("saving a note after a tap keeps the details scroll position", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/demo");
+  await button(page, "Open visit").first().click();
+  await expect(page.getByRole("heading", { name: "14 Wattle Lane" })).toBeVisible();
+
+  const add = button(page, "Add inspection note");
+  const panel = await add.evaluateHandle((node) => {
+    for (let parent = node.parentElement; parent; parent = parent.parentElement) {
+      if (
+        /^(auto|scroll)$/.test(getComputedStyle(parent).overflowY) &&
+        parent.scrollHeight > parent.clientHeight
+      ) {
+        parent.scrollTop = parent.scrollHeight;
+        return parent;
+      }
+    }
+    throw new Error("Expected a scrollable details panel");
+  });
+  const before = await panel.evaluate((node) => node.scrollTop);
+  expect(before).toBeGreaterThan(2);
+
+  // Simulate a tap that opens the dialog without giving the button focus.
+  await add.evaluate((node: HTMLButtonElement) => {
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    node.click();
+  });
+  await page.getByLabel("Excerpt or observation").fill("Garden gate needs a closer look.");
+  await button(page, "Save note").evaluate((node: HTMLButtonElement) => node.click());
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(button(page, "Evidence (6)")).toBeVisible();
+  const after = await panel.evaluate((node) => node.scrollTop);
+  expect(Math.abs(after - before)).toBeLessThanOrEqual(2);
+  await expect(page.locator("main h1")).not.toBeFocused();
+});

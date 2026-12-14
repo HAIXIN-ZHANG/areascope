@@ -50,13 +50,14 @@ export function Modal({
       viewport?.removeEventListener("resize", fit);
       viewport?.removeEventListener("scroll", fit);
       dialog.close();
-      if (opener instanceof HTMLElement && opener !== document.body && opener.isConnected) {
+      if (!(opener instanceof HTMLElement) || opener === document.body) return;
+      if (opener.isConnected) {
         opener.focus({ preventScroll: true });
       } else {
         const heading = document.querySelector<HTMLElement>("main h1");
         if (heading) {
           heading.tabIndex = -1;
-          heading.focus();
+          heading.focus({ preventScroll: true });
         }
       }
     };
