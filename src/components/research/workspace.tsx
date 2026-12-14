@@ -581,6 +581,8 @@ export function Workspace({
                     focus &&
                       css({
                         mb: { base: "72px", md: 0 },
+                        // Inserting the latest note above the questions must not shift the scroll offset.
+                        mdDown: { overflowAnchor: "none" },
                         mdOnly: { display: "flex", flexDir: "column" }
                       })
                   )}
