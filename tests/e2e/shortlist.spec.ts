@@ -333,7 +333,7 @@ test("mobile day selection, matching top question, visible price and linked obse
   await button(page, "Today").click();
   await button(page, "Open visit").first().click();
   await expect(page.locator("[data-question]").first()).toContainText(question);
-  expect((await page.locator(".guide").boundingBox())!.y).toBeLessThan(400);
+  await expect(page.locator(".guide")).toBeInViewport({ ratio: 1 });
   await button(page, "Add inspection note").click();
   await page.getByLabel("Link to a question").selectOption({ label: question });
   await page.getByLabel("Excerpt or observation").fill("Gate was locked.");
