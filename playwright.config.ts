@@ -7,13 +7,13 @@ export default defineConfig({
     timeout: 5_000
   },
   use: {
-    baseURL: "http://127.0.0.1:3000",
+    baseURL: "http://127.0.0.1:3187",
     trace: "on-first-retry"
   },
   webServer: {
-    command: "pnpm dev",
-    url: "http://127.0.0.1:3000",
-    reuseExistingServer: !process.env.CI,
+    command: "pnpm start --hostname 127.0.0.1 --port 3187",
+    url: "http://127.0.0.1:3187",
+    reuseExistingServer: false,
     timeout: 120_000
   },
   projects: [

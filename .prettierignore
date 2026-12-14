@@ -1,8 +1,12 @@
 .next
 .panda
 coverage
+dist
+output
 node_modules
 playwright-report
 styled-system
 test-results
 pnpm-lock.yaml
+.impeccable/hook.cache.json
+.private/

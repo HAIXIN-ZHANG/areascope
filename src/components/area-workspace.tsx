@@ -77,7 +77,7 @@ export function AreaWorkspace({
                 outlineOffset: "3px"
               }
             })}
-            href="/"
+            href="/areas"
           >
             <ArrowLeft size={15} />
             {t("common.backToAreas")}

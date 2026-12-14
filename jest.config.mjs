@@ -11,7 +11,7 @@ const jestConfig = {
   testPathIgnorePatterns: ["<rootDir>/tests/e2e/"],
   watchman: false,
   transform: {
-    "^.+\\.(t|j)sx?$": [
+    "^.+\\.(t|j|mj)sx?$": [
       "@swc/jest",
       {
         jsc: {

@@ -1,0 +1,127 @@
+{
+  "synthetic": true,
+  "schemaVersion": 1,
+  "minimumBedrooms": 3,
+  "candidates": [
+    { "id": "as-a", "suburb": "Maylands", "listingUrl": "https://example.invalid/as-a" },
+    { "id": "as-b", "suburb": "Bassendean", "listingUrl": "https://example.invalid/as-b" },
+    { "id": "as-c", "suburb": "Bayswater", "listingUrl": "https://example.invalid/as-c" }
+  ],
+  "initial": [
+    {
+      "id": "a-listing-1",
+      "candidateId": "as-a",
+      "observedAt": "2026-11-28T10:00:00+08:00",
+      "kind": "listing_text",
+      "sourceUrl": "https://example.invalid/as-a",
+      "text": "Three bedrooms, one bathroom. Price on application.",
+      "fields": {
+        "bedrooms": { "value": 3, "excerpt": "Three bedrooms" },
+        "bathrooms": { "value": 1, "excerpt": "one bathroom" },
+        "guidance": { "value": null, "excerpt": "Price on application." }
+      }
+    },
+    {
+      "id": "b-listing-1",
+      "candidateId": "as-b",
+      "observedAt": "2026-11-28T10:00:00+08:00",
+      "kind": "screenshot_transcription",
+      "sourceUrl": "https://example.invalid/as-b",
+      "text": "3 beds | 2 baths | Offers from $760,000.",
+      "fields": {
+        "bedrooms": { "value": 3, "excerpt": "3 beds" },
+        "bathrooms": { "value": 2, "excerpt": "2 baths" },
+        "guidance": {
+          "value": { "kind": "offers_from", "aud": 760000 },
+          "excerpt": "Offers from $760,000."
+        }
+      }
+    },
+    {
+      "id": "c-listing-1",
+      "candidateId": "as-c",
+      "observedAt": "2026-11-28T10:00:00+08:00",
+      "kind": "listing_text",
+      "sourceUrl": "https://example.invalid/as-c",
+      "text": "Two bedrooms, one bathroom. Indicative asking price $720,000. Close to local schools.",
+      "fields": {
+        "bedrooms": { "value": 2, "excerpt": "Two bedrooms" },
+        "bathrooms": { "value": 1, "excerpt": "one bathroom" },
+        "guidance": {
+          "value": { "kind": "indicative_asking", "aud": 720000 },
+          "excerpt": "Indicative asking price $720,000."
+        },
+        "schoolProximityClaim": {
+          "value": "Close to local schools.",
+          "excerpt": "Close to local schools."
+        }
+      }
+    }
+  ],
+  "followUp": [
+    {
+      "id": "b-agent-1",
+      "candidateId": "as-b",
+      "observedAt": "2026-12-03T10:00:00+08:00",
+      "kind": "agent_reply",
+      "sourceUrl": null,
+      "text": "Updated guide: offers from $785,000.",
+      "fields": {
+        "guidance": {
+          "value": { "kind": "offers_from", "aud": 785000 },
+          "excerpt": "offers from $785,000."
+        }
+      }
+    },
+    {
+      "id": "b-inspection-1",
+      "candidateId": "as-b",
+      "observedAt": "2026-12-03T10:30:00+08:00",
+      "kind": "buyer_note",
+      "sourceUrl": null,
+      "text": "Water was sitting on the rear patio; cause unknown.",
+      "fields": {
+        "inspectionObservation": {
+          "value": "Water was sitting on the rear patio",
+          "excerpt": "Water was sitting on the rear patio; cause unknown."
+        }
+      }
+    }
+  ],
+  "research": {
+    "as-a": {
+      "unknowns": ["Asking guidance", "Title and floor plan", "Listing status"],
+      "nextAction": "Ask the agent for the price guide, title documents and floor plan before arranging a visit.",
+      "inspectionChecklist": [
+        "Check that all three advertised bedrooms are usable.",
+        "Compare the layout with the floor plan if supplied.",
+        "Note parking and access."
+      ],
+      "agentDraft": "Hi, could you share the current price guide, title documents and floor plan for the Maylands listing? Thanks."
+    },
+    "as-b": {
+      "unknowns": ["Parking", "Title and floor plan", "Listing status"],
+      "nextAction": "Ask about included parking and check the rooms at inspection.",
+      "inspectionChecklist": [
+        "Check the advertised bedrooms and bathrooms.",
+        "Identify which parking is included.",
+        "Record visible outside conditions with the time and location."
+      ],
+      "agentDraft": "Hi, could you confirm which parking is included, share the floor plan and let me know the next inspection time? Thanks.",
+      "afterInspection": {
+        "unknowns": ["Patio water cause and recurrence"],
+        "professionalChecks": ["Drainage or building condition if the concern remains"],
+        "nextAction": "Request a written response on the patio water and any drainage records. Keep parking and title open.",
+        "agentDraft": "Hi, I saw water on the rear patio at inspection. Is there a known cause or any history of recurrence or drainage work? Could you also confirm what parking is included? Thanks."
+      }
+    },
+    "as-c": {
+      "unknowns": ["School catchment eligibility", "Planning constraints", "Listing status"],
+      "nextAction": "Park against the three-bedroom requirement. Verify school eligibility through the official source if reconsidered.",
+      "inspectionChecklist": [
+        "If reconsidered, obtain the floor plan and confirm the two advertised bedrooms.",
+        "Check school eligibility separately with an official source."
+      ]
+    }
+  }
+}

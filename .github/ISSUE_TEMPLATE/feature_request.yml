@@ -1,38 +1,34 @@
 name: Feature request
-description: Propose a product or engineering improvement.
-title: "[Feature]: "
-labels:
-  - enhancement
+description: Suggest an improvement to the buyer workflow.
+title: "[Feature] "
+labels: [enhancement]
 body:
+  - type: dropdown
+    id: workflow
+    attributes:
+      label: Which task could be easier?
+      options:
+        - Shortlisting and comparing homes
+        - Planning or recording an inspection
+        - Tracking price evidence
+        - Following up on questions
+        - Backing up or restoring data
+        - Accessibility and language
+        - Development and testing
+        - Other
+    validations:
+      required: true
   - type: textarea
     id: problem
     attributes:
-      label: Problem
-      description: What user problem or workflow does this improve?
+      label: What gets in the way today?
+      description: Use a fictional example. Keep personal data and private links out of public issues.
     validations:
       required: true
   - type: textarea
-    id: proposal
+    id: outcome
     attributes:
-      label: Proposal
-      description: What should change?
+      label: How would you know the change helped?
+      description: Describe one result you could verify in the demo.
     validations:
       required: true
-  - type: dropdown
-    id: stage
-    attributes:
-      label: Stage
-      options:
-        - Stage 0.5 data validation
-        - Stage 1 static MVP
-        - Stage 2 provider interfaces
-        - Stage 3 opportunity tracker
-        - Stage 4 AI extraction and briefs
-        - Later backlog
-    validations:
-      required: true
-  - type: textarea
-    id: data
-    attributes:
-      label: Data/source dependency
-      description: Does this require validated, sample, manual, access-pending, or commercial data?

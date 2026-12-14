@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AreaScope · device stills</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        overflow: hidden;
+        color: #171b1a;
+        font:
+          400 28px/1.34 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Arial,
+          sans-serif;
+      }
+      main {
+        width: 100vw;
+        height: 100vh;
+        position: relative;
+        background: radial-gradient(ellipse at 42% 34%, #fff 15%, #eff1f0 75%, #e2e6e4);
+        perspective: 5200px;
+      }
+      .dark main {
+        background: radial-gradient(ellipse at 48% 18%, #424846, #191c1c 72%, #101313);
+      }
+      img {
+        display: block;
+        width: 100%;
+      }
+      .laptop {
+        position: absolute;
+        width: 1680px;
+        top: 135px;
+        left: 215px;
+        transform: rotateY(5deg);
+        transform-style: preserve-3d;
+      }
+      .lid {
+        border-radius: 44px 44px 14px 14px;
+        padding: 31px 20px 24px;
+        background: #161819;
+        box-shadow:
+          0 0 0 2px #555,
+          0 0 0 5px #a3a7aa,
+          0 55px 90px -55px #10161780;
+      }
+      .lid:before {
+        content: "";
+        position: absolute;
+        top: 11px;
+        left: 50%;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #293537;
+        box-shadow: 0 0 0 3px #070707;
+      }
+      .lid img {
+        border-radius: 15px;
+      }
+      .base {
+        position: absolute;
+        left: -8%;
+        width: 116%;
+        height: 41px;
+        bottom: -36px;
+        background: linear-gradient(#d7dadf 0%, #9ea2a4 44%, #484d51);
+        border-radius: 4px 4px 100px 100px/4px 4px 40px 40px;
+        box-shadow:
+          0 19px 24px -11px #090e1077,
+          0 37px 60px -14px #10181544;
+      }
+      .base:after {
+        content: "";
+        position: absolute;
+        width: 15%;
+        height: 14px;
+        left: 42.5%;
+        background: linear-gradient(90deg, #858991, #c1c4c7 15%, #bfc3c7 85%, #8c9096);
+        border-radius: 0 0 20px 20px;
+      }
+      .phone {
+        position: absolute;
+        width: 466px;
+        right: 92px;
+        bottom: 97px;
+        padding: 15px;
+        border-radius: 54px;
+        background: #111314;
+        box-shadow:
+          0 0 0 3px #474d51,
+          0 0 0 7px #a1a5a7,
+          0 0 0 9px #373c3c,
+          -18px 35px 54px -12px #11191b55,
+          0 38px 35px -28px #0d161b99;
+        transform: rotateY(-7deg);
+      }
+      .phone img {
+        border-radius: 39px;
+      }
+      article {
+        display: none;
+      }
+      .share main {
+        background: #f3f5f3;
+      }
+      .share .phone,
+      .share .laptop {
+        display: none;
+      }
+      .share article {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 100%;
+        padding: 72px;
+      }
+      h1 {
+        font-size: 76px;
+        line-height: 1;
+        letter-spacing: -4px;
+        margin: 0 0 24px;
+        font-weight: 600;
+      }
+      p {
+        margin: 0;
+        color: #41534d;
+        font-size: 29px;
+        letter-spacing: -0.7px;
+      }
+      section {
+        width: 556px;
+        height: 468px;
+        overflow: hidden;
+        border-radius: 22px;
+        box-shadow:
+          0 20px 46px -20px #222b2f50,
+          0 0 0 1px #0f191615;
+        background: #fff;
+      }
+      section img {
+        width: 1440px;
+        transform: translate(-329px, -93px);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="laptop">
+        <div class="lid"><img alt="Desktop shortlist" src="DESKTOP" /></div>
+        <div class="base"></div>
+      </div>
+      <div class="phone"><img alt="Today on mobile" src="PHONE" /></div>
+      <article>
+        <div>
+          <h1>AreaScope</h1>
+          <p>A private inspection notebook<br />for Perth home buyers.</p>
+        </div>
+        <section><img src="DESKTOP" alt="Price evidence" /></section>
+      </article>
+    </main>
+  </body>
+</html>

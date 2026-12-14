@@ -9,6 +9,7 @@ export const defaultLocale: AppLocale = "en";
 
 export const uiCopy = {
   en: {
+    "home.shortlist": "Shortlist",
     "app.kicker": "Perth / WA first MVP",
     "app.title": "AreaScope",
     "app.sourceBacked": "Source-backed",
@@ -94,6 +95,7 @@ export const uiCopy = {
       "Land and build view: release timing, packages, infrastructure and constraints."
   },
   zh: {
+    "home.shortlist": "房源清单",
     "app.kicker": "珀斯 / 西澳优先 MVP",
     "app.title": "AreaScope",
     "app.sourceBacked": "来源可追溯",
