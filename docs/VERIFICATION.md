@@ -65,14 +65,14 @@ Open each generated file in a fresh Chromium profile with networking disabled. C
 
 Use `wc -c dist/*.html` to measure uncompressed bytes. The size budget allows at most 5% growth per file against the original portable build. The local results were within budget.
 
-- `dist/AreaScope-Demo.html` measured 342,484 bytes against 337,029 bytes (+1.62%).
-- `dist/AreaScope.html` measured 342,488 bytes against 337,033 bytes (+1.62%).
+- `dist/AreaScope-Demo.html` measured 342,628 bytes against 337,029 bytes (+1.66%).
+- `dist/AreaScope.html` measured 342,632 bytes against 337,033 bytes (+1.66%).
 
 The [desktop](screenshots/shortlist.png), [phone](screenshots/today.png) and [Chinese desktop](screenshots/shortlist-zh.png) views illustrate the [design checks](reviews/DESIGN_CHANGES_REPORT.md). The [light](media/showcase.png) and [dark](media/showcase-dark.png) compositions, [share image](../public/og.png), [poster](media/demo-poster.png) and [recording](media/demo.webm) are separate from the HTML files.
 
 ## Known limits
 
-- Phone and tablet checks simulate viewports in Chromium. They do not establish behaviour on a physical iPhone. In Safari, save a note at the bottom of a visit and check that the position stays put and Save remains tappable with the keyboard open.
+- The browser suite simulates phone and tablet viewports in Chromium. A separate check uses macOS WebKit with a reduced viewport for note entry. These checks do not establish behaviour on a physical iPhone. In Safari, save a note at the bottom of a visit and check that the position stays put and Save remains tappable with the keyboard open.
 - The browser cannot confirm that a download reached disk. Check the file before choosing **Saved**.
 - Without Web Locks, simultaneous writes can still race despite the stale snapshot check.
 - New backups cannot be restored in older offline builds that do not support their format. Keep a compatible copy of the personal HTML file with the backup.
