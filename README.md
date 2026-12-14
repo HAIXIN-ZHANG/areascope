@@ -1,159 +1,76 @@
 # AreaScope
 
-[![CI](https://github.com/HAIXIN-ZHANG/property-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/HAIXIN-ZHANG/property-tracker/actions/workflows/ci.yml)
+**A private, offline-first notebook for Perth home buyers.** Keep the original price quote, plan inspections and track what you still need to ask.
 
-AreaScope is a read-only prototype for exploring Perth and WA suburbs. You can run the bilingual interface locally and browse sample areas and opportunities.
+## Try it without installing
 
-## Project Status
+[Download AreaScope-Demo.html](https://github.com/HAIXIN-ZHANG/property-tracker/releases/latest/download/AreaScope-Demo.html) and open the file directly in your browser. It contains three fictional homes and works offline. The link becomes available when the first release containing this file is published. Until then, use the video or run the demo locally.
 
-Development of the web app is paused. I now use [SkillDock · Property Search](https://github.com/HAIXIN-ZHANG/codex-extensions-lab/blob/main/skills/skilldock-property-search/SKILL.md) for on-demand housing research. Its companion [local research tool](https://github.com/HAIXIN-ZHANG/codex-extensions-lab/tree/main/perth-property-intelligence) keeps dated observations and compares user-supplied cost scenarios.
+[Run locally](#run-locally) · [Mobile view](docs/screenshots/today.png) · [How it works](docs/WORKSPACE.md) · [Browser tests](tests/e2e/shortlist.spec.ts) · [CI runs](https://github.com/HAIXIN-ZHANG/property-tracker/actions/workflows/ci.yml)
 
-### Next experiment · 2026-12-03
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/showcase-dark.png" />
+  <img src="docs/media/showcase.png" alt="AreaScope shows the same unresolved parking question in the desktop shortlist and the mobile inspection plan." />
+</picture>
 
-Build for buyers who browse listings themselves. The proposed **standalone buyer plugin** should work without SkillDock. SkillDock can later expose the same workflow through an optional adapter. The current web app remains a sample-data demo.
+[Desktop detail](docs/screenshots/shortlist.png) · [Chinese interface](docs/screenshots/shortlist-zh.png) · [Watch the demo (WebM)](docs/media/demo.webm)
 
-Start with two listings the buyer has chosen. Accept pasted details, screenshots or notes alongside a source link. Keep dated evidence, separate unknowns from confirmed facts, compare the shortlist and draft questions for the selling agent. The buyer decides what to send. No paid feed, continuous scraping or automatic outreach is required.
+## Was that a price cut?
 
-[Resume with the two-listing trial](docs/TODO.md#current-focus). The earlier [Personal V1 web plan](docs/PERSONAL_V1_PLAN.md) is parked.
+An agent writes **$775,000** after quoting **$785,000** yesterday. The email calls it a correction. It also says the driveway is shared, while the brochure promises an exclusive car bay. What should you ask at the inspection?
 
-## Current Capabilities
+Follow this example in the demo file or at `http://localhost:3000/demo` after starting the app.
 
-- Static app shell with a calm, iOS/macOS-inspired research workspace direction.
-- Sample area search for the first five Perth/WA suburbs.
-- Area workspace pages with Live / Invest / Build strategy lenses.
-- Read-only sample opportunity list and opportunity detail pages.
-- Bilingual UI label structure for English and Chinese.
-- Canonical `DataAvailabilityStatus` model for `sample_data`, `file_validated`,
-  `mapping_pending`, `source_accepted`, `access_pending`, `license_constrained`,
-  and related readiness states.
-- Market Signals availability model for `sample_now`, `external_link_now`,
-  `public_source`, `derived_later`, and `access_pending` signals.
-- Data contracts for provider results, source documents, area identity mappings,
-  market signal snapshots, extraction runs, and provider adapters.
-- Mock area provider plus fail-closed Domain, ABS, and WA Police adapter stubs.
-- Data source readiness page at `/data-sources`.
-- External Market Brief slate linking to original market, policy, planning, and
-  data sources.
-- Market Signals metric dictionary for supply, demand, price, rental, pressure,
-  and future supply signals.
-- Product, roadmap, data feasibility, and implementation planning documents.
+1. **Check the source.** Select the crossed-out $785,000 on the Wattle Lane timeline. The original wording is still available. The correction names its original figure. If you void that source, the app compares the new figure with the previous valid guide.
+2. **Keep the disagreement open.** Choose **Ask** beside the car bay question. Copy the draft and mark it as asked. The conflict remains visible while you wait. The app sends nothing.
+3. **Take a note at the door.** In the [phone layout](docs/screenshots/today.png), open the 10:00 visit. Choose **Add inspection note** and link an observation to the question. Recording an observation leaves the question open.
+4. **Compare on desktop.** Set a three-bedroom minimum and a $750,000 budget. The guide for Paperbark Road stays unknown. **Reset** restores the fictional examples.
 
-Public-data sources inspected during the prototype include:
+[![Watch the demo. Review a new guide, inspect the original quote and compare homes against a budget.](docs/media/demo-poster.png)](docs/media/demo.webm)
 
-- ABS WA SA2 Census DataPack
-- WA Police crime time series XLSX
-- WA Education / Data WA school list XLSX
-- Transperth GTFS
-- Data WA / SLIP locality and planning layer metadata
+## Run locally
 
-Source inspection does not mean the data is connected or mapped to a suburb.
-Domain and PropTrack buyer-facing data remain access pending. The Stage 2.5 WA
-schools data proof is deferred and is not a prerequisite for Personal V1.
+Use Node.js 24 and pnpm 9.15.0. No account, API key or listing feed is required.
 
-## Tech Stack
-
-- Next.js App Router
-- TypeScript
-- Panda CSS
-- Ark UI for accessible headless primitives
-- Jest + React Testing Library
-- Playwright
-- ESLint + Prettier
-- pnpm
-
-See [Tech Stack](docs/TECH_STACK.md) for the full rationale.
-
-## Getting Started
-
-Requirements:
-
-- Node.js 22
-- pnpm 9.15.0
-
-Install dependencies:
-
-```bash
-pnpm install
-```
-
-Generate Panda CSS helpers:
-
-```bash
-pnpm codegen
-```
-
-Run the app:
-
-```bash
+```sh
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Run the main verification gate:
+Optional sharing metadata uses [one public setting](.env.example). Leave it empty for local use.
 
-```bash
+Open `http://localhost:3000/demo` for the demo or `http://localhost:3000/` for your own shortlist. Both support English and Chinese.
+
+For an offline copy, run `pnpm portable` and open the generated HTML directly in a browser.
+
+| File                       | Use                                                        |
+| -------------------------- | ---------------------------------------------------------- |
+| `dist/AreaScope-Demo.html` | Share the fictional demo. It has no link to personal mode. |
+| `dist/AreaScope.html`      | Keep a personal shortlist in this browser profile.         |
+
+**Back up before moving.** The web app and offline file have independent storage. Use **Data & backup** to export JSON. Check the downloaded file before choosing **Saved**, then preview it in the destination workspace. Backups are unencrypted. Clearing browser data can erase your records.
+
+## Engineering highlights
+
+- **Evidence before price changes.** The [amount parser](src/lib/research/claims.mjs) ignores land measurements. When a quote contains a range, the [review form](src/components/research/forms.tsx) asks which amount to track. Repeating the amount and price type adds evidence without changing the guide.
+- **Safe local writes.** The [storage hook](src/components/research/use-book.ts) serialises edits and uses Web Locks when available. The [domain model](src/lib/research/book.ts) checks the last loaded snapshot before writing, validates references and migrates older backups. [Unit tests](src/lib/research/book.test.ts) cover these rules.
+- **One UI for web and offline use.** The [portable build](scripts/portable.mjs) packages the React workspace and Panda CSS into a single file. [Playwright](tests/e2e/shortlist.spec.ts) verifies the disconnected demo makes no HTTP requests and checks restore, stale tabs and mobile layouts.
+
+## Product decisions and limits
+
+[Why these choices matter](docs/DECISIONS.md)
+
+Buyers bring their own listings. AreaScope keeps quotes and questions together. It does not scrape listings, estimate value, verify title rights or sync across devices. Without Web Locks, simultaneous writes can still race.
+
+The [pilot](docs/archive/discovery/PILOT_VALIDATION.md) found that a chat and a spreadsheet could recover the same evidence. The [next trial](docs/archive/TODO.md#two-listing-trial) asks buyers to compare both approaches across two visits.
+
+The earlier suburb explorer at `http://localhost:3000/areas` remains a read-only sample in the web build.
+
+## Verify a change
+
+```sh
 pnpm check
-```
-
-Run browser tests when e2e coverage exists:
-
-```bash
 pnpm e2e
 ```
 
-## Scripts
-
-| Command             | Purpose                                                  |
-| ------------------- | -------------------------------------------------------- |
-| `pnpm dev`          | Generate Panda helpers and start the Next.js dev server  |
-| `pnpm build`        | Generate Panda helpers and build the production app      |
-| `pnpm check`        | Run format check, lint, typecheck, Jest tests, and build |
-| `pnpm test`         | Run Jest unit/component tests                            |
-| `pnpm e2e`          | Run Playwright tests when e2e workflows exist            |
-| `pnpm format`       | Format the repository with Prettier                      |
-| `pnpm format:check` | Verify formatting without writing changes                |
-
-## Project Structure
-
-```txt
-src/app/                 Next App Router routes
-src/components/          Reusable UI components
-src/lib/                 Data contracts, sample data, helpers, colocated tests
-docs/                    Product, data, roadmap, and implementation planning
-styled-system/           Generated Panda CSS helpers
-```
-
-`styled-system` is generated by Panda CSS. Do not edit it by hand.
-
-## Project Docs
-
-- [Personal V1 Plan](docs/PERSONAL_V1_PLAN.md)
-- [TODO](docs/TODO.md)
-- [Tech Stack](docs/TECH_STACK.md)
-- [Design Direction](docs/DESIGN_DIRECTION.md)
-
-Prototype research and previous roadmap, kept for reference:
-
-- [Previous Product Brief](docs/PRODUCT_BRIEF.md)
-- [Data Source Audit](docs/DATA_SOURCE_AUDIT.md)
-- [Data Validation Matrix](docs/DATA_VALIDATION_MATRIX.md)
-- [Data Feasibility Review](docs/DATA_FEASIBILITY_REVIEW.md)
-- [Market Signals](docs/MARKET_SIGNALS.md)
-- [Area Identity](docs/AREA_IDENTITY.md)
-- [Stage 2.5 Open Data Proof](docs/STAGE_2_5_OPEN_DATA_PROOF.md)
-- [Domain API Setup](docs/DOMAIN_API_SETUP.md)
-- [Staged Roadmap](docs/STAGED_ROADMAP.md)
-- [Stage Execution Plan](docs/STAGE_EXECUTION_PLAN.md)
-
-## Data Principles
-
-- Show whether data is `sample_data`, `file_validated`, `mapping_pending`,
-  `source_accepted`, `access_pending`, `license_constrained`, `derived_later`, or
-  `rejected`.
-- Show Market Signals as `sample_now`, `external_link_now`, `public_source`,
-  `derived_later`, or `access_pending`.
-- Store source provenance for important claims.
-- Separate advertised, confirmed, and unknown information.
-- Use AI for extraction and explanation, not as the source of truth. Keep it
-  outside the app in Personal V1.
-- Use external sources by reference, not as an assumed live feed. Do not scrape
-  Google search results, Domain, or realestate.com.au as a product backbone.
+The first command checks formatting, lint, types and Jest tests, then builds the app. The second uses Chromium to test the production server and offline files. See [browser setup and PR guidance](CONTRIBUTING.md) and the [design verification report](docs/reviews/DESIGN_CHANGES_REPORT.md).

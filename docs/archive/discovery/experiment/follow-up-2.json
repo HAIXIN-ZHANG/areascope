@@ -1,0 +1,36 @@
+[
+  {
+    "id": "b-agent-2",
+    "candidateId": "as-b",
+    "observedAt": "2026-12-04T11:00:00+08:00",
+    "kind": "agent_reply",
+    "sourceUrl": null,
+    "text": "Correction to yesterday's email: offers from $775,000, not $785,000. Parking is a shared driveway; no exclusive bay.",
+    "fields": {
+      "guidance": {
+        "value": { "kind": "offers_from", "aud": 775000 },
+        "selectedAmount": 775000,
+        "excerpt": "Correction to yesterday's email: offers from $775,000, not $785,000.",
+        "corrects": "b-agent-1"
+      },
+      "parking": {
+        "value": "shared driveway; no exclusive bay",
+        "excerpt": "Parking is a shared driveway; no exclusive bay."
+      }
+    }
+  },
+  {
+    "id": "b-brochure-1",
+    "candidateId": "as-b",
+    "observedAt": "2026-12-04T11:15:00+08:00",
+    "kind": "brochure_transcription",
+    "sourceUrl": null,
+    "text": "Includes one exclusive car bay.",
+    "fields": {
+      "parking": {
+        "value": "one exclusive car bay",
+        "excerpt": "Includes one exclusive car bay."
+      }
+    }
+  }
+]

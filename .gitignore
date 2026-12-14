@@ -4,9 +4,15 @@ node_modules
 styled-system
 .env
 .env.local
+.env.*
+!.env.example
 coverage
 playwright-report
 test-results
 dist
 tsconfig.tsbuildinfo
 *.log
+output/playwright/
+areascope-*.json
+areascope-*.txt
+.private/

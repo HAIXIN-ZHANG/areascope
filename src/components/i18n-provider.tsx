@@ -17,7 +17,12 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     // localStorage is read after mount to avoid coupling server-rendered markup
     // to a browser-only preference.
-    const storedLocale = window.localStorage.getItem("areascope-locale");
+    let storedLocale;
+    try {
+      storedLocale = window.localStorage.getItem("areascope-locale");
+    } catch {
+      return;
+    }
     if (storedLocale === "en" || storedLocale === "zh") {
       setLocaleState(storedLocale);
     }
@@ -29,12 +34,19 @@ export function I18nProvider({ children }: { children: ReactNode }) {
       setLocale: (nextLocale) => {
         setLocaleState(nextLocale);
         // Persist only the UI language; source/sample content stays as stored.
-        window.localStorage.setItem("areascope-locale", nextLocale);
+        try {
+          window.localStorage.setItem("areascope-locale", nextLocale);
+        } catch {
+          /* Language is still available for this session. */
+        }
       },
       t: (key) => translate(locale, key)
     };
   }, [locale]);
 
+  useEffect(() => {
+    document.documentElement.lang = locale === "en" ? "en" : "zh-CN";
+  }, [locale]);
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }
 

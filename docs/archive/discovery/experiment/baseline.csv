@@ -1,0 +1,20 @@
+candidate,suburb,field,value,kind,source,source_url,observed_at,excerpt,record_type,unknown_or_next_action
+as-a,Maylands,bedrooms,3,listing_text,a-listing-1,https://example.invalid/as-a,2026-11-28T10:00:00+08:00,Three bedrooms,buyer_supplied_claim,
+as-a,Maylands,bathrooms,1,listing_text,a-listing-1,https://example.invalid/as-a,2026-11-28T10:00:00+08:00,one bathroom,buyer_supplied_claim,
+as-a,Maylands,guidance,unknown,listing_text,a-listing-1,https://example.invalid/as-a,2026-11-28T10:00:00+08:00,Price on application.,unknown,
+as-b,Bassendean,bedrooms,3,screenshot_transcription,b-listing-1,https://example.invalid/as-b,2026-11-28T10:00:00+08:00,3 beds,buyer_supplied_claim,
+as-b,Bassendean,bathrooms,2,screenshot_transcription,b-listing-1,https://example.invalid/as-b,2026-11-28T10:00:00+08:00,2 baths,buyer_supplied_claim,
+as-b,Bassendean,guidance,offers_from AUD 760000,screenshot_transcription,b-listing-1,https://example.invalid/as-b,2026-11-28T10:00:00+08:00,"Offers from $760,000.",buyer_supplied_claim,
+as-c,Bayswater,bedrooms,2,listing_text,c-listing-1,https://example.invalid/as-c,2026-11-28T10:00:00+08:00,Two bedrooms,buyer_supplied_claim,
+as-c,Bayswater,bathrooms,1,listing_text,c-listing-1,https://example.invalid/as-c,2026-11-28T10:00:00+08:00,one bathroom,buyer_supplied_claim,
+as-c,Bayswater,guidance,indicative_asking AUD 720000,listing_text,c-listing-1,https://example.invalid/as-c,2026-11-28T10:00:00+08:00,"Indicative asking price $720,000.",buyer_supplied_claim,
+as-c,Bayswater,schoolProximityClaim,Close to local schools.,listing_text,c-listing-1,https://example.invalid/as-c,2026-11-28T10:00:00+08:00,Close to local schools.,buyer_supplied_claim,
+as-a,Maylands,research_action,,,,,,,buyer_task,"Open: Asking guidance, Title and floor plan, Listing status. Next: Ask the agent for the price guide, title documents and floor plan before arranging a visit."
+as-b,Bassendean,research_action,,,,,,,buyer_task,"Open: Parking, Title and floor plan, Listing status. Next: Ask about included parking and check the rooms at inspection."
+as-c,Bayswater,research_action,,,,,,,buyer_task,"Open: School catchment eligibility, Planning constraints, Listing status. Next: Park against the three-bedroom requirement. Verify school eligibility through the official source if reconsidered."
+as-b,Bassendean,guidance,offers_from AUD 785000,agent_reply,b-agent-1,,2026-12-03T10:00:00+08:00,"offers from $785,000.",buyer_supplied_claim,
+as-b,Bassendean,inspectionObservation,Water was sitting on the rear patio,buyer_note,b-inspection-1,,2026-12-03T10:30:00+08:00,Water was sitting on the rear patio; cause unknown.,buyer_supplied_claim,
+as-b,Bassendean,research_action,,,b-inspection-1,,2026-12-03T10:30:00+08:00,,buyer_task,"Open: patio water cause and recurrence, parking, title and floor plan, listing status. Next: request a written response and records. A qualified drainage/building assessment may be needed if the concern remains."
+as-b,Bassendean,guidance,offers_from AUD 775000,agent_reply,b-agent-2,,2026-12-04T11:00:00+08:00,"Correction to yesterday's email: offers from $775,000, not $785,000.",buyer_supplied_claim,
+as-b,Bassendean,parking,shared driveway; no exclusive bay,agent_reply,b-agent-2,,2026-12-04T11:00:00+08:00,Parking is a shared driveway; no exclusive bay.,buyer_supplied_claim,
+as-b,Bassendean,parking,one exclusive car bay,brochure_transcription,b-brochure-1,,2026-12-04T11:15:00+08:00,Includes one exclusive car bay.,buyer_supplied_claim,

@@ -1,3 +1,4 @@
+import { PrototypeNotice } from "@/components/prototype-notice";
 import { ArrowLeft, DatabaseZap, FileCheck2, LockKeyhole, MapPinned } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -43,157 +44,160 @@ const toneStyles: Record<
 
 export default function DataSourcesPage() {
   return (
-    <main
-      className={css({
-        minH: "100vh",
-        px: { base: "18px", md: "36px" },
-        py: { base: "18px", md: "30px" }
-      })}
-    >
-      <div className={css({ mx: "auto", maxW: "1120px" })}>
-        <Link
-          className={css({
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "7px",
-            color: "muted",
-            fontSize: "13px",
-            fontWeight: 750,
-            mb: "18px",
-            textDecoration: "none",
-            _hover: { color: "ink" }
-          })}
-          href="/"
-        >
-          <ArrowLeft size={15} />
-          Back to workspace
-        </Link>
-
-        <header
-          className={css({
-            bg: "panel",
-            border: "1px solid token(colors.line)",
-            rounded: "panel",
-            shadow: "soft",
-            p: { base: "22px", md: "28px" },
-            mb: "18px"
-          })}
-        >
-          <div
+    <>
+      <PrototypeNotice />
+      <main
+        className={css({
+          minH: "100vh",
+          px: { base: "18px", md: "36px" },
+          py: { base: "18px", md: "30px" }
+        })}
+      >
+        <div className={css({ mx: "auto", maxW: "1120px" })}>
+          <Link
             className={css({
               display: "inline-flex",
               alignItems: "center",
-              gap: "8px",
-              color: "eucalyptus",
-              fontSize: "13px",
-              fontWeight: 850,
-              mb: "16px"
-            })}
-          >
-            <DatabaseZap size={16} />
-            Stage 2 data boundary
-          </div>
-          <h1
-            className={css({
-              m: 0,
-              fontSize: { base: "34px", md: "54px" },
-              lineHeight: 1.02,
-              letterSpacing: "0"
-            })}
-          >
-            Data source readiness
-          </h1>
-          <p
-            className={css({
-              m: 0,
-              mt: "12px",
-              maxW: "760px",
+              gap: "7px",
               color: "muted",
-              fontSize: "15px",
-              lineHeight: 1.65
+              fontSize: "13px",
+              fontWeight: 750,
+              mb: "18px",
+              textDecoration: "none",
+              _hover: { color: "ink" }
+            })}
+            href="/"
+          >
+            <ArrowLeft size={15} />
+            Back to workspace
+          </Link>
+
+          <header
+            className={css({
+              bg: "panel",
+              border: "1px solid token(colors.line)",
+              rounded: "panel",
+              shadow: "soft",
+              p: { base: "22px", md: "28px" },
+              mb: "18px"
             })}
           >
-            This page shows what is actually usable now, what only has field-level validation, and
-            what remains access-gated. It does not imply live suburb-level data.
-          </p>
-        </header>
-
-        <section
-          className={css({
-            display: "grid",
-            gridTemplateColumns: { base: "1fr", lg: "repeat(2, minmax(0, 1fr))" },
-            gap: "14px"
-          })}
-          aria-label="Data source readiness list"
-        >
-          {dataSourceStatuses.map((source) => (
-            <article
+            <div
               className={css({
-                bg: "panel",
-                border: "1px solid token(colors.line)",
-                rounded: "panel",
-                shadow: "soft",
-                overflow: "hidden"
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "8px",
+                color: "eucalyptus",
+                fontSize: "13px",
+                fontWeight: 850,
+                mb: "16px"
               })}
-              key={source.id}
             >
-              <div
-                className={css({
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "flex-start",
-                  gap: "12px",
-                  p: { base: "18px", md: "20px" },
-                  borderBottom: "1px solid token(colors.line)"
-                })}
-              >
-                <div>
-                  <h2 className={css({ m: 0, fontSize: "20px", lineHeight: 1.2 })}>
-                    {source.name}
-                  </h2>
-                  <p
-                    className={css({
-                      m: 0,
-                      mt: "6px",
-                      color: "muted",
-                      fontSize: "13px",
-                      lineHeight: 1.45
-                    })}
-                  >
-                    {source.productUse}
-                  </p>
-                </div>
-                <AvailabilityPill status={source.status} />
-              </div>
+              <DatabaseZap size={16} />
+              Stage 2 data boundary
+            </div>
+            <h1
+              className={css({
+                m: 0,
+                fontSize: { base: "34px", md: "54px" },
+                lineHeight: 1.02,
+                letterSpacing: "0"
+              })}
+            >
+              Data source readiness
+            </h1>
+            <p
+              className={css({
+                m: 0,
+                mt: "12px",
+                maxW: "760px",
+                color: "muted",
+                fontSize: "15px",
+                lineHeight: 1.65
+              })}
+            >
+              This page shows what is actually usable now, what only has field-level validation, and
+              what remains access-gated. It does not imply live suburb-level data.
+            </p>
+          </header>
 
-              <div
+          <section
+            className={css({
+              display: "grid",
+              gridTemplateColumns: { base: "1fr", lg: "repeat(2, minmax(0, 1fr))" },
+              gap: "14px"
+            })}
+            aria-label="Data source readiness list"
+          >
+            {dataSourceStatuses.map((source) => (
+              <article
                 className={css({
-                  display: "grid",
-                  gap: "12px",
-                  p: { base: "18px", md: "20px" }
+                  bg: "panel",
+                  border: "1px solid token(colors.line)",
+                  rounded: "panel",
+                  shadow: "soft",
+                  overflow: "hidden"
                 })}
+                key={source.id}
               >
-                <SourceFact icon="map" label="Geography" value={source.geographyLevel} />
-                <SourceFact icon="file" label="Current evidence" value={source.currentEvidence} />
-                <EvidenceMetadataBox evidence={source.evidence} />
-                <SourceFact icon="lock" label="Next action" value={source.nextAction} />
+                <div
+                  className={css({
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "flex-start",
+                    gap: "12px",
+                    p: { base: "18px", md: "20px" },
+                    borderBottom: "1px solid token(colors.line)"
+                  })}
+                >
+                  <div>
+                    <h2 className={css({ m: 0, fontSize: "20px", lineHeight: 1.2 })}>
+                      {source.name}
+                    </h2>
+                    <p
+                      className={css({
+                        m: 0,
+                        mt: "6px",
+                        color: "muted",
+                        fontSize: "13px",
+                        lineHeight: 1.45
+                      })}
+                    >
+                      {source.productUse}
+                    </p>
+                  </div>
+                  <AvailabilityPill status={source.status} />
+                </div>
 
                 <div
                   className={css({
-                    rounded: "control",
-                    border: "1px dashed token(colors.line)",
-                    bg: "rgba(245,246,243,0.58)",
-                    p: "12px"
+                    display: "grid",
+                    gap: "12px",
+                    p: { base: "18px", md: "20px" }
                   })}
                 >
-                  <SourceDocumentList documents={source.sourceDocuments} />
+                  <SourceFact icon="map" label="Geography" value={source.geographyLevel} />
+                  <SourceFact icon="file" label="Current evidence" value={source.currentEvidence} />
+                  <EvidenceMetadataBox evidence={source.evidence} />
+                  <SourceFact icon="lock" label="Next action" value={source.nextAction} />
+
+                  <div
+                    className={css({
+                      rounded: "control",
+                      border: "1px dashed token(colors.line)",
+                      bg: "rgba(245,246,243,0.58)",
+                      p: "12px"
+                    })}
+                  >
+                    <SourceDocumentList documents={source.sourceDocuments} />
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
-        </section>
-      </div>
-    </main>
+              </article>
+            ))}
+          </section>
+        </div>
+      </main>
+    </>
   );
 }
 

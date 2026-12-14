@@ -1,43 +1,19 @@
-# Agent Guide
+# AreaScope agent guide
 
-Use this file when working on the `property-tracker` repo.
+AreaScope is a local-first notebook for Perth home buyers. Keep the inspection, price evidence and follow-up workflows usable in the web app and portable files.
 
-## Project Direction
+## Before editing
 
-AreaScope is an area-first property research workspace for Australian property buyers.
+Read [the buyer workflow](docs/WORKSPACE.md), [decisions](docs/DECISIONS.md), [design handoff](docs/reviews/DESIGN_CHANGES_REPORT.md) and [contribution guide](CONTRIBUTING.md). Earlier area research and experiments are in [the archive](docs/archive/). Retain the synthetic CLI replay and its tests.
 
-Start Perth/WA-first. Do not treat Domain or realestate.com.au public-page scraping as the product backbone.
+## Development
 
-## Before Editing
-
-Read these docs first:
-
-- `docs/PRODUCT_BRIEF.md`
-- `docs/DATA_FEASIBILITY_REVIEW.md`
-- `docs/DATA_VALIDATION_MATRIX.md`
-- `docs/MARKET_SIGNALS.md`
-- `docs/STAGE_EXECUTION_PLAN.md`
-- `docs/TODO.md`
-
-## Language
-
-Repo-facing docs and code comments should be in English.
-
-The product can support Chinese and English in UI labels later through locale files.
-
-## Development Rules
-
-- Keep stages working end to end.
-- Show mocked, manual, access-pending, and validated data honestly in the UI.
-- Use Panda CSS, not Tailwind.
-- Use Ark UI for accessible headless primitives when needed.
-- Follow `docs/DESIGN_DIRECTION.md`: calm iOS/macOS-inspired UI, premium spacing, no noisy or crowded dashboards.
-- Use AI for source-backed extraction and explanation, not as a fact source.
-- Keep Domain and PropTrack integrations behind provider interfaces.
-- Do not add database, queue, or ingestion complexity before the UI/data contracts need it.
+- Write repository documentation and code comments in English. Keep English and Chinese interface labels in sync. Preserve original source wording.
+- Use Panda CSS semantic tokens and recipes. Prefer native accessible controls or Ark UI. Check phone, tablet and desktop layouts.
+- Keep demo and personal data isolated. Use fictional fixtures and fresh browser profiles. Never include real backups, listings, budgets or messages in artifacts.
+- Preserve validation, v1 recovery, stale-tab protection and offline operation. Keep provider experiments separate. Do not introduce accounts, scraping, AI services or sync.
+- Check the actual product before claiming support. Distinguish local tests, real-device checks and hosted runs.
 
 ## Verification
 
-Use `pnpm check` as the main completion gate.
-
-Run Playwright separately with `pnpm e2e` when browser workflows exist.
+Run `pnpm check` and then `pnpm e2e`. The latter exercises the production app and portable files. Follow the [PR checklist](.github/pull_request_template.md).

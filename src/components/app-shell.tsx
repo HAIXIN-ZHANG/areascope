@@ -91,6 +91,12 @@ export function AppShell() {
               flexWrap: "wrap"
             })}
           >
+            <Link
+              href="/"
+              className={css({ fontSize: "14px", fontWeight: 650, color: "eucalyptus" })}
+            >
+              {t("home.shortlist")}
+            </Link>
             <LanguageToggle />
             <Link
               className={css({

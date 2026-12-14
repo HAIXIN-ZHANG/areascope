@@ -11,6 +11,8 @@
     "codegen": "panda codegen && panda cssgen",
     "dev": "pnpm codegen && next dev",
     "build": "pnpm codegen && next build",
+    "showcase": "pnpm build && node scripts/showcase.mjs",
+    "portable": "pnpm codegen && node scripts/portable.mjs",
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
     "format": "prettier --write .",
@@ -18,7 +20,7 @@
     "typecheck": "pnpm codegen && tsc --noEmit",
     "test": "jest",
     "test:watch": "jest --watch",
-    "e2e": "playwright test",
+    "e2e": "node scripts/portable.mjs && playwright test",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build"
   },
   "dependencies": {

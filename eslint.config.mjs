@@ -15,6 +15,8 @@ const eslintConfig = [
       ".next/**",
       ".panda/**",
       "coverage/**",
+      "dist/**",
+      "output/**",
       "next-env.d.ts",
       "node_modules/**",
       "playwright-report/**",

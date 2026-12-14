@@ -1,35 +1,49 @@
 name: Bug report
-description: Report a reproducible problem in property-tracker.
-title: "[Bug]: "
-labels:
-  - bug
+description: Report an AreaScope problem using a fictional home.
+title: "[Bug] "
+labels: [bug]
 body:
-  - type: textarea
-    id: summary
+  - type: markdown
     attributes:
-      label: Summary
-      description: What happened?
+      value: Please use fictional records. Do not attach a real backup, address, agent message or listing link. Report security concerns privately using SECURITY.md.
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where did this happen?
+      options:
+        - Web demo
+        - Personal web workspace
+        - Offline demo file
+        - Personal offline file
+        - Area research prototype
+        - Development or CI
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
       label: Steps to reproduce
-      description: List the smallest steps needed to reproduce the issue.
       placeholder: |
-        1. Open ...
-        2. Click ...
-        3. See ...
+        1. Open the demo and select 14 Wattle Lane.
+        2. Choose Update price and try a sample reply.
+        3. Select the current amount.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened?
+      description: Include any error text after removing personal information.
     validations:
       required: true
   - type: textarea
     id: expected
     attributes:
-      label: Expected behavior
+      label: What did you expect?
     validations:
       required: true
-  - type: textarea
-    id: context
+  - type: input
+    id: environment
     attributes:
-      label: Context
-      description: Browser, OS, branch, screenshots, logs, or related docs.
+      label: Browser, device and interface language
+      placeholder: Safari on iPhone, English
