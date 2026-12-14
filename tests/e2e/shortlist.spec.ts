@@ -304,6 +304,13 @@ test("mobile restore warns before preview and cancel preserves unexported edits"
     .setInputFiles({ name: "backup.json", mimeType: "application/json", buffer: backup });
   await expect(button(page, "Replace and restore")).toHaveCount(0);
   await button(page, "Continue without exporting").click();
+  // The preview can put the new button under the previous click.
+  await button(page, "Replace and restore").hover();
+  await expect(button(page, "Replace and restore")).toHaveCSS(
+    "background-color",
+    "rgb(130, 43, 33)"
+  );
+  await page.mouse.move(0, 0);
   await expect(button(page, "Replace and restore")).toHaveCSS(
     "background-color",
     "rgb(163, 58, 43)"
