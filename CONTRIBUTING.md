@@ -47,7 +47,7 @@ To verify locally, download both HTML files and the checksum file from the same 
 
 [Protect main](.github/rulesets/protect-main.json) is a reference configuration for the default branch. It blocks deletion and force pushes, requires a pull request and requires review discussions to be resolved. The approval count is zero so a solo maintainer can merge. GitHub enforces the [live ruleset](https://github.com/HAIXIN-ZHANG/property-tracker/rules/29483624) separately from the checked-in file. Updating the JSON alone does not change enforcement. GitHub automatically removes merged source branches. Auto-merge is off.
 
-The ruleset leaves status checks optional. Before requiring **Check** or **Browser workflows**, confirm both job names on a successful pull request run.
+Both **Check** and **Browser workflows** must pass on the pull request before merging. The required source for both is GitHub Actions. No additional reviewer is required. Keep these job names stable. To rename a job, run the replacement alongside the old job, update the live ruleset and its reference, then remove the old job.
 
 ## Reproduce the portfolio media
 
