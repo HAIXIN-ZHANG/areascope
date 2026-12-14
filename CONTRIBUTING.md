@@ -1,6 +1,6 @@
 # Contributing to AreaScope
 
-Start with the [buyer workflow](docs/WORKSPACE.md) and [design changes](docs/reviews/DESIGN_CHANGES_REPORT.md). The area explorer and earlier data research are retained as historical context.
+Start with the [buyer workflow](docs/WORKSPACE.md) and [design changes](docs/reviews/DESIGN_CHANGES_REPORT.md).
 
 ## Make one change easy to review
 

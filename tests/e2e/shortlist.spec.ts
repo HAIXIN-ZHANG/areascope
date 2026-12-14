@@ -164,7 +164,7 @@ test("stale tab cannot overwrite a newer file", async ({ page, context }) => {
   await page.reload();
   await expect(page.getByText("Keep this newer value")).toBeVisible();
 });
-test("mobile, Chinese labels, horizontal fit and existing suburb explorer", async ({ page }) => {
+test("mobile Chinese labels and horizontal fit", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/demo");
   await button(page, "中").click();
@@ -173,9 +173,7 @@ test("mobile, Chinese labels, horizontal fit and existing suburb explorer", asyn
   await expect(page.getByRole("heading", { name: "14 Wattle Lane" })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
   await expect(page.getByRole("link", { name: "区域", exact: true })).toHaveCount(0);
-  await page.goto("/areas");
-  await expect(page.getByText(/Earlier area-research/)).toBeVisible();
-  await page.getByRole("link", { name: "Back to Shortlist" }).click();
+  await page.goto("/");
   await expect(page.getByRole("heading", { name: "建立你的购房清单" })).toBeVisible();
 });
 test("portable demo runs without a server or outbound requests", async ({ page, context }) => {

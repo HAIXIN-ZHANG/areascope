@@ -66,11 +66,7 @@ For an offline copy, run `pnpm portable` and open the generated HTML directly in
 
 Buyers bring their own listings. AreaScope keeps quotes and questions together. It does not scrape listings, estimate value, verify title rights or sync across devices. Without Web Locks, simultaneous writes can still race.
 
-The project began as a suburb explorer. In a [pilot with fictional records](docs/archive/discovery/PILOT_VALIDATION.md), a spreadsheet and chat could also recover the original quote. That left a more specific question. When a buyer walks into the next inspection, can they spot what still needs checking?
-
-The notebook puts unresolved conflicts first and keeps them visible after the buyer asks for clarification. The [proposed two-listing trial](docs/archive/TODO.md#two-listing-trial) would measure whether that helps enough to justify the time spent entering evidence. No time saving has been established.
-
-The earlier suburb explorer at `http://localhost:3000/areas` remains a read-only sample in the web build.
+AreaScope began as a suburb explorer before a [pilot with fictional records](docs/archive/discovery/PILOT_VALIDATION.md) shifted the focus to inspection follow-up.
 
 ## Verify a change
 
