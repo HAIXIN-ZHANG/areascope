@@ -101,6 +101,10 @@ jobs:
           echo "$EXPECTED  SHA256SUMS" | sha256sum --check
           sha256sum AreaScope-Demo.html AreaScope.html | diff -u SHA256SUMS -
           [[ "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" == "$GITHUB_SHA" ]] || { echo "::error::main moved. Start a new run"; exit 1; }
+          if gh release view "$VERSION" >/dev/null 2>&1; then
+            echo "::error::A release or draft for $VERSION already exists. Delete the leftover draft on the Releases page, then run again"
+            exit 1
+          fi
           gh release create "$VERSION" AreaScope-Demo.html AreaScope.html SHA256SUMS \
             --draft --target "$GITHUB_SHA" --title "AreaScope $VERSION" --generate-notes \
             --notes "Open AreaScope-Demo.html for three fictional homes or AreaScope.html for your own shortlist. Both work offline. Export a private backup before moving files or clearing browser data."
