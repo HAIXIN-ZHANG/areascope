@@ -2,7 +2,7 @@
 
 ## 1. Start at the next inspection
 
-The buyer already knows where to find listings. At a home open they need to see which question is still disputed and save an observation quickly. The phone starts with the Perth week. Desktop pairs the shortlist with evidence and comparison. The [older area explorer](archive/PRODUCT_BRIEF.md) remains separate.
+The buyer already knows where to find listings. At a home open they need to see which question is still disputed and save an observation quickly. The phone starts with the Perth week. Desktop pairs the shortlist with evidence and comparison.
 
 ## 2. Keep the quote alongside the number
 

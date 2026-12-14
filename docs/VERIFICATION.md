@@ -4,7 +4,7 @@
 
 Use the [local setup instructions](../CONTRIBUTING.md) and fictional data in a fresh browser profile. Run the commands in order from the repository root.
 
-1. `pnpm check` checks formatting, lint and TypeScript, runs Jest and builds the production app. The local run passed 135 tests in 11 suites and generated 20 static pages.
+1. `pnpm check` checks formatting, lint and TypeScript, runs Jest and builds the production app. The local run passed 104 tests in 4 suites. The build route table lists only `/`, `/_not-found` and `/demo`.
 2. `pnpm e2e` generates the portable files and runs Playwright against the production server on loopback port 3187 and the standalone files. All 37 Chromium tests passed locally.
 
 The [five-home journey](../tests/e2e/buyer-journey.spec.ts) starts with an empty workspace. A buyer adds five homes, records agent updates, links conflicting sources, saves an inspection note, compares homes and passes on one. The buyer drafts an enquiry without sending it, records a reply, returns two simulated weeks later and transfers all five records to a clean profile.
@@ -35,7 +35,7 @@ Find these titles in the [domain tests](../src/lib/research/book.test.ts), [brow
 | Add, restore, language and navigation controls have usable targets on phone and desktop.                                        | `navigation hit targets at 390px`, `navigation hit targets at 1280px`                                                                                                                                                                                                        |
 | Quick capture leaves the question actions reachable while scrolling.                                                            | `phone question actions stay above quick capture after scrolling`                                                                                                                                                                                                            |
 | Tablet details replace the list and let the buyer return to it.                                                                 | `tablet details fully replace the list and return to it`                                                                                                                                                                                                                     |
-| Long addresses fit the Chinese layouts and the earlier suburb explorer links back to the shortlist.                             | `Chinese long address fits the week, tablet sheet and three-column layout`, `mobile, Chinese labels, horizontal fit and existing suburb explorer`                                                                                                                            |
+| Long addresses fit the Chinese layouts and the language persists when opening the personal shortlist.                           | `Chinese long address fits the week, tablet sheet and three-column layout`, `mobile Chinese labels and horizontal fit`                                                                                                                                                       |
 | The buyer can select conflicting sources on any topic while retaining a manual guide.                                           | `a buyer can flag conflicting sources on any topic and preserve a manual guide`                                                                                                                                                                                              |
 | Available sources appear immediately and the picker disappears when all are voided.                                             | `evidence links open for a single source and disappear after voiding it`                                                                                                                                                                                                     |
 | Asking a disputed question leaves the conflict visible until an answer is recorded.                                             | `asking does not clear a conflict in detail or compare`, `keeps a conflict visible until an answer and restores it when voided`                                                                                                                                              |
@@ -65,8 +65,8 @@ Open each generated file in a fresh Chromium profile with networking disabled. C
 
 Run `pnpm verify:portable` after `pnpm e2e` to check each workspace, measure uncompressed bytes and generate `dist/SHA256SUMS`. See the [release procedure](../CONTRIBUTING.md#publish-a-release) for the dry run and download checks. The size budget allows at most 5% growth per file against the original portable build. The local results were within budget.
 
-- `dist/AreaScope-Demo.html` measured 342,628 bytes against 337,029 bytes (+1.66%).
-- `dist/AreaScope.html` measured 342,632 bytes against 337,033 bytes (+1.66%).
+- `dist/AreaScope-Demo.html` measured 335,134 bytes against 337,029 bytes (−0.56%).
+- `dist/AreaScope.html` measured 335,138 bytes against 337,033 bytes (−0.56%).
 
 The [desktop](screenshots/shortlist.png), [phone](screenshots/today.png) and [Chinese desktop](screenshots/shortlist-zh.png) views illustrate the [design checks](reviews/DESIGN_CHANGES_REPORT.md). The [light](media/showcase.png) and [dark](media/showcase-dark.png) compositions, [share image](../public/og.png), [poster](media/demo-poster.png) and [recording](media/demo.webm) are separate from the HTML files.
 

@@ -14,7 +14,6 @@ The [original pilot](archive/discovery/PILOT_VALIDATION.md) found that a chat an
 | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | `/` and `dist/AreaScope.html`                       | Personal shortlist. Use the same browser profile and location each time.                                       |
 | `/demo` and `dist/AreaScope-Demo.html`              | Three fictional homes. The standalone demo has no navigation into personal mode. Reset affects only demo data. |
-| `/areas` and `/data-sources`                        | Read-only sample suburbs, providers, mapping and access limits in the Next.js app.                             |
 | `node docs/archive/discovery/experiment/replay.mjs` | Reproducible synthetic CLI experiment. Its JSON format is separate from the browser backup.                    |
 
 The portable build embeds React, the same workspace components, and Panda styles. It does not copy data from a browser. Only share the clean demo file. Do not include backups, screenshots of private records or exported reports. The offline files run by opening them in a browser with JavaScript enabled. Some email or cloud previews block scripts.
