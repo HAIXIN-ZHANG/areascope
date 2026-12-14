@@ -21,7 +21,9 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "e2e": "node scripts/portable.mjs && playwright test",
-    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build"
+    "verify:portable": "node scripts/verify-portable.mjs",
+    "check:source": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test",
+    "check": "pnpm check:source && pnpm build"
   },
   "dependencies": {
     "@ark-ui/react": "^5.37.2",

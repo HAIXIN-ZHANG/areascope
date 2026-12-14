@@ -1,5 +1,15 @@
 /** @jest-environment node */
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import {
+  mkdtempSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  statSync,
+  writeFileSync
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 
 test("public review files exclude private drafts and personal identifiers", () => {
@@ -41,5 +51,26 @@ test("public guides keep internal workflow terms out of buyer documentation", ()
     expect(readFileSync(file, "utf8")).not.toMatch(
       /prompt|codex|claude|AI_PHASE|HISTORY_PREP|closeout/i
     );
+  }
+});
+
+test.each([
+  ["oversized demo", "x".repeat(353881), "exceeds"],
+  ["wrong workspace", '<body data-start="personal"></body></html>', "wrong workspace"],
+  ["truncated demo", '<body data-start="demo">', "incomplete"]
+])("blocks release packaging for a %s", (_, demo, reason) => {
+  const cwd = mkdtempSync(join(tmpdir(), "areascope-release-"));
+  try {
+    mkdirSync(join(cwd, "dist"));
+    writeFileSync(join(cwd, "dist/AreaScope-Demo.html"), demo);
+    const result = spawnSync(process.execPath, [resolve("scripts/verify-portable.mjs")], {
+      cwd,
+      encoding: "utf8"
+    });
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain(reason);
+    expect(readdirSync(join(cwd, "dist"))).not.toContain("SHA256SUMS");
+  } finally {
+    rmSync(cwd, { recursive: true, force: true });
   }
 });

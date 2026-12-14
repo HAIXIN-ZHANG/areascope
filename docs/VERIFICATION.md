@@ -4,7 +4,7 @@
 
 Use the [local setup instructions](../CONTRIBUTING.md) and fictional data in a fresh browser profile. Run the commands in order from the repository root.
 
-1. `pnpm check` checks formatting, lint and TypeScript, runs Jest and builds the production app. The local run passed 132 tests in 11 suites and generated 20 static pages.
+1. `pnpm check` checks formatting, lint and TypeScript, runs Jest and builds the production app. The local run passed 135 tests in 11 suites and generated 20 static pages.
 2. `pnpm e2e` generates the portable files and runs Playwright against the production server on loopback port 3187 and the standalone files. All 37 Chromium tests passed locally.
 
 The [five-home journey](../tests/e2e/buyer-journey.spec.ts) starts with an empty workspace. A buyer adds five homes, records agent updates, links conflicting sources, saves an inspection note, compares homes and passes on one. The buyer drafts an enquiry without sending it, records a reply, returns two simulated weeks later and transfers all five records to a clean profile.
@@ -63,7 +63,7 @@ Find these titles in the [domain tests](../src/lib/research/book.test.ts), [brow
 
 Open each generated file in a fresh Chromium profile with networking disabled. Check for zero HTTP or HTTPS requests, including failed attempts. The demo test records outbound requests and checks that there is no link to the personal workspace. The personal file supports search, property reports and a separate sample workspace. Neither file needs a server.
 
-Use `wc -c dist/*.html` to measure uncompressed bytes. The size budget allows at most 5% growth per file against the original portable build. The local results were within budget.
+Run `pnpm verify:portable` after `pnpm e2e` to check each workspace, measure uncompressed bytes and generate `dist/SHA256SUMS`. See the [release procedure](../CONTRIBUTING.md#publish-a-release) for the dry run and download checks. The size budget allows at most 5% growth per file against the original portable build. The local results were within budget.
 
 - `dist/AreaScope-Demo.html` measured 342,628 bytes against 337,029 bytes (+1.66%).
 - `dist/AreaScope.html` measured 342,632 bytes against 337,033 bytes (+1.66%).
