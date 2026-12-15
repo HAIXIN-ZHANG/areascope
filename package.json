@@ -11,7 +11,7 @@
     "codegen": "panda codegen && panda cssgen",
     "dev": "pnpm codegen && next dev",
     "build": "pnpm codegen && next build",
-    "showcase": "pnpm build && node scripts/showcase.mjs",
+    "showcase": "pnpm portable && node scripts/showcase.mjs",
     "portable": "pnpm codegen && node scripts/portable.mjs",
     "start": "next start",
     "lint": "eslint . --max-warnings=0",

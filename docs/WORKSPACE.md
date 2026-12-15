@@ -16,6 +16,8 @@ The [original pilot](archive/discovery/PILOT_VALIDATION.md) found that a chat an
 | `/demo` and `dist/AreaScope-Demo.html`              | Three fictional homes. The standalone demo has no navigation into personal mode. Reset affects only demo data. |
 | `node docs/archive/discovery/experiment/replay.mjs` | Reproducible synthetic CLI experiment. Its JSON format is separate from the browser backup.                    |
 
+[The live demo](https://haixin-zhang.github.io/property-tracker/) serves the standalone demo from main. Use fictional records only. When Today has no visits and the original sample slots have passed, **Move demo visits to today** updates those dates on request and keeps the evidence. **Reset** asks before discarding demo edits and takes phone users back to Today.
+
 The portable build embeds React, the same workspace components, and Panda styles. It does not copy data from a browser. Only share the clean demo file. Do not include backups, screenshots of private records or exported reports. The offline files run by opening them in a browser with JavaScript enabled. Some email or cloud previews block scripts.
 
 ## From viewing to follow-up

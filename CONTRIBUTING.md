@@ -57,6 +57,6 @@ Both **Check** and **Browser workflows** must pass on the pull request before me
 
 ## Reproduce the portfolio media
 
-Run `pnpm showcase` with Playwright Chromium available. It builds the app, starts a temporary loopback server, and captures the fictional demo with the clock fixed to a Monday in Perth. The two device compositions use the same light UI. Set `NEXT_PUBLIC_SITE_URL` before building for a public origin. Local builds use a relative image URL.
+Run `pnpm showcase` with Playwright Chromium available. It builds the portable files and captures the standalone fictional demo with the clock fixed to a Monday in Perth. The two device compositions use the same light UI. Set `NEXT_PUBLIC_SITE_URL` before building for a public origin. Local builds use a relative image URL.
 
-Use `pnpm showcase --keep-og` when the share image content is unchanged. After building, run `node scripts/showcase.mjs --stills-only` or `node scripts/showcase.mjs --video-only` to regenerate a subset. The WebM uses Playwright's built-in recorder. Check the framing, duration and source quotes before committing new media.
+Use `pnpm showcase --keep-og` when the share image content is unchanged. After running `pnpm portable`, run `node scripts/showcase.mjs --stills-only` or `node scripts/showcase.mjs --video-only` to regenerate a subset. The WebM uses Playwright's built-in recorder. Check the framing, duration and source quotes before committing new media.

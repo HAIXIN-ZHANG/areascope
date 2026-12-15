@@ -1,14 +1,10 @@
 import { chromium, expect } from "@playwright/test";
-import { createServer } from "node:http";
-import { once } from "node:events";
+import { pathToFileURL } from "node:url";
 import { mkdir, readFile, stat } from "node:fs/promises";
-import next from "next";
 import { recordDemo } from "./showcase/record.mjs";
 
 const media = "docs/media";
 const screens = "docs/screenshots";
-const hostname = "127.0.0.1";
-const app = next({ dev: false, hostname });
 const encode = (bytes, type = "png") =>
   "data:image/" + type + ";base64," + bytes.toString("base64");
 
@@ -32,7 +28,16 @@ async function capture(browser, url, phone) {
     });
   await page.evaluate(() => document.fonts.ready);
   const png = await page.screenshot({ path: screens + (phone ? "/today.png" : "/shortlist.png") });
-  if (!phone) {
+  if (phone) {
+    await page.getByRole("button", { name: "Reset", exact: true }).click();
+    await page.getByRole("button", { name: "Reset demo", exact: true }).click();
+    await expect(page.getByText("Demo reset")).toBeVisible();
+    await page.clock.setFixedTime(new Date("2026-12-15T09:00:00+08:00"));
+    await page.reload();
+    const move = page.getByRole("button", { name: "Move demo visits to today" });
+    await expect(move).toBeInViewport({ ratio: 1 });
+    await page.screenshot({ path: screens + "/return-visit.png" });
+  } else {
     await page.getByRole("button", { name: "中", exact: true }).click();
     await page.getByText("更新报价").waitFor();
     await page.screenshot({ path: screens + "/shortlist-zh.png" });
@@ -59,10 +64,11 @@ async function stills(browser, url) {
   for (const [theme, path] of [
     ["", media + "/showcase.png"],
     ["dark", media + "/showcase-dark.png"],
-    ["share", "public/og.png"]
+    ["share", "public/og.png"],
+    ["share story", media + "/demo-poster.png"]
   ]) {
     if (theme === "share" && process.argv.includes("--keep-og")) continue;
-    if (theme === "share") await frame.setViewportSize({ width: 1200, height: 630 });
+    if (theme.startsWith("share")) await frame.setViewportSize({ width: 1200, height: 630 });
     await frame.evaluate((theme) => (document.body.className = theme), theme);
     await frame.screenshot({ path });
     const { size } = await stat(path);
@@ -73,19 +79,11 @@ async function stills(browser, url) {
 }
 
 for (const dir of [media, screens, "public"]) await mkdir(dir, { recursive: true });
-await app.prepare();
-const server = createServer(app.getRequestHandler()).listen(0, hostname);
-await once(server, "listening");
-const url = "http://" + hostname + ":" + server.address().port + "/demo";
+const url = pathToFileURL("dist/AreaScope-Demo.html").href;
+const browser = await chromium.launch();
 try {
-  const browser = await chromium.launch();
-  try {
-    if (!process.argv.includes("--video-only")) await stills(browser, url);
-    if (!process.argv.includes("--stills-only")) await recordDemo(browser, url, media);
-  } finally {
-    await browser.close();
-  }
+  if (!process.argv.includes("--video-only")) await stills(browser, url);
+  if (!process.argv.includes("--stills-only")) await recordDemo(browser, url, media);
 } finally {
-  server.close();
-  await app.close();
+  await browser.close();
 }
