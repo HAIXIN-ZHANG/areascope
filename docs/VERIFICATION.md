@@ -4,12 +4,18 @@
 
 Use the [local setup instructions](../CONTRIBUTING.md) and fictional data in a fresh browser profile. Run the commands in order from the repository root.
 
-1. `pnpm check` checks formatting, lint and TypeScript, runs Jest and builds the production app. The local run passed 104 tests in 4 suites. The build route table lists only `/`, `/_not-found` and `/demo`.
+1. `pnpm check` checks formatting, lint and TypeScript, runs Jest and builds the production app. The local run passed 103 tests in 4 suites. The build route table lists only `/`, `/_not-found` and `/demo`.
 2. `pnpm e2e` generates the portable files and runs Playwright against the production server on loopback port 3187 and the standalone files. All 39 Chromium tests passed locally.
 
 The [five-home journey](../tests/e2e/buyer-journey.spec.ts) starts with an empty workspace. A buyer adds five homes, records agent updates, links conflicting sources, saves an inspection note, compares homes and passes on one. The buyer drafts an enquiry without sending it, records a reply, returns two simulated weeks later and transfers all five records to a clean profile.
 
 The local run used **40 clicks**, equal to the test limit. The helper logs each explicit activation of a button, radio, checkbox or disclosure, including confirmation of the download. It separately recorded 41 text or numeric entries, one status selection and one file input. Changing the clock, reloading and opening a clean profile are test setup. The click count measures this scripted path, not the time or effort required to enter real evidence.
+
+## Dependency updates
+
+After changing the lockfile, check a frozen install with `pnpm install --frozen-lockfile`. Run `pnpm audit` for the full dependency tree and `pnpm audit --prod` for production dependencies. Check the advisory paths before assessing which builds are affected. The hosted demo serves a standalone file and runs no Next.js server.
+
+The [pnpm overrides](../package.json) keep indirect CSS and file matching dependencies on patched versions. When updating their parents, try removing the corresponding override and repeat both audits. Run `pnpm exec jest --coverage --runInBand` to check file discovery and coverage collection, then run the standard checks above and `pnpm verify:portable`.
 
 ## Data compatibility and prices
 
