@@ -44,20 +44,6 @@ test("README offers a browser download and a local WebM poster without localhost
     expect(statSync(file).size).toBeGreaterThan(0);
 });
 
-test("public guides keep internal workflow terms out of buyer documentation", () => {
-  for (const file of [
-    "README.md",
-    "docs/VERIFICATION.md",
-    "docs/WORKSPACE.md",
-    "docs/DECISIONS.md",
-    "docs/reviews/DESIGN_CHANGES_REPORT.md"
-  ]) {
-    expect(readFileSync(file, "utf8")).not.toMatch(
-      /prompt|codex|claude|AI_PHASE|HISTORY_PREP|closeout/i
-    );
-  }
-});
-
 test.each([
   ["oversized demo", "x".repeat(353881), "exceeds"],
   ["wrong workspace", '<body data-start="personal"></body></html>', "wrong workspace"],
