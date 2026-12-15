@@ -2,19 +2,19 @@
 
 **An offline notebook for Perth home buyers.** Take the original quotes, inspection notes and unanswered questions with you to the next home open.
 
-**[Open the live demo](https://haixin-zhang.github.io/property-tracker/)** · [Read the case study](docs/CASE_STUDY.md) · [See the architecture](docs/media/architecture.svg)
+**[Open the live demo](https://haixin-zhang.github.io/areascope/)** · [Read the case study](docs/CASE_STUDY.md) · [See the architecture](docs/media/architecture.svg)
 
 An agent corrects a price from **$785,000 to $775,000**. A simple price history can make that look like a $10,000 discount. AreaScope keeps the original message and shows which figure the agent corrected.
 
 ## Try it without installing
 
-Use fictional data in the live demo. It opens three sample homes without an account and saves edits in this browser. For an offline copy, [download AreaScope-Demo.html](https://github.com/HAIXIN-ZHANG/property-tracker/releases/latest/download/AreaScope-Demo.html) and open the file in a desktop browser. The demo site follows the latest main build. Downloads follow the latest release.
+Use fictional data in the live demo. It opens three sample homes without an account and saves edits in this browser. For an offline copy, [download AreaScope-Demo.html](https://github.com/HAIXIN-ZHANG/areascope/releases/latest/download/AreaScope-Demo.html) and open the file in a desktop browser. The demo site follows the latest main build. Downloads follow the latest release.
 
-[Start your own shortlist](https://github.com/HAIXIN-ZHANG/property-tracker/releases/latest/download/AreaScope.html) · [Release notes](https://github.com/HAIXIN-ZHANG/property-tracker/releases/latest) · [Watch the one-minute demo](docs/media/demo.webm)
+[Start your own shortlist](https://github.com/HAIXIN-ZHANG/areascope/releases/latest/download/AreaScope.html) · [Release notes](https://github.com/HAIXIN-ZHANG/areascope/releases/latest) · [Watch the one-minute demo](docs/media/demo.webm)
 
 The personal file stores data in your browser. Export a backup before moving it or clearing browser data.
 
-[Run locally](#run-locally) · [How it works](docs/WORKSPACE.md) · [Browser tests](tests/e2e/shortlist.spec.ts) · [CI runs](https://github.com/HAIXIN-ZHANG/property-tracker/actions/workflows/ci.yml)
+[Run locally](#run-locally) · [How it works](docs/WORKSPACE.md) · [Browser tests](tests/e2e/shortlist.spec.ts) · [CI runs](https://github.com/HAIXIN-ZHANG/areascope/actions/workflows/ci.yml)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/media/showcase-dark.png" />

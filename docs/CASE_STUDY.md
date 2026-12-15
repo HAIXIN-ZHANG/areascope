@@ -2,7 +2,7 @@
 
 **AreaScope · Independent project · Perth, Western Australia**
 
-[Try the fictional demo](https://haixin-zhang.github.io/property-tracker/) · [Source code](../src/components/research/) · [Verification](VERIFICATION.md)
+[Try the fictional demo](https://haixin-zhang.github.io/areascope/) · [Source code](../src/components/research/) · [Verification](VERIFICATION.md)
 
 A buyer has ten minutes before the next home open. Yesterday the agent quoted $785,000. Today the agent says $775,000 and adds that the driveway is shared. The brochure promises an exclusive parking bay. What should the buyer ask at the door?
 
@@ -18,7 +18,7 @@ I built AreaScope around that moment. In this fictional example the agent explic
 
 ## One email, two decisions
 
-In the [demo](https://haixin-zhang.github.io/property-tracker/), open **14 Wattle Lane**. On a phone, choose **Open visit** first.
+In the [demo](https://haixin-zhang.github.io/areascope/), open **14 Wattle Lane**. On a phone, choose **Open visit** first.
 
 1. **Select the crossed-out $785,000.** The original email is still there. The buyer explicitly classified $775,000 as a correction. A later genuine revision to $780,000 would show a $5,000 increase. Saving another source at the same price leaves the last real change intact.
 2. **Ask about the car bay.** Copy the draft and mark the question as asked. The row now shows both **Conflict** and **Awaiting reply**. No message is sent. A buyer can add an inspection note without settling the dispute.
@@ -37,7 +37,7 @@ One failure only showed up on a return visit. Saving the demo also saved the dat
 
 ## What I changed after shipping
 
-For [v1.0.0](https://github.com/HAIXIN-ZHANG/property-tracker/releases/tag/v1.0.0) I manually uploaded the two files and checked the downloads byte for byte. Picking the wrong file was an avoidable risk. [CI](../.github/workflows/ci.yml) now runs the production app and offline browser tests, checks file sizes and retains the exact pair with SHA-256 hashes. The [release workflow](../.github/workflows/release.yml) verifies the commit and files before an explicit publication step. I [rehearsed verification](https://github.com/HAIXIN-ZHANG/property-tracker/actions/runs/49350062726) without publishing a second version.
+For [v1.0.0](https://github.com/HAIXIN-ZHANG/areascope/releases/tag/v1.0.0) I manually uploaded the two files and checked the downloads byte for byte. Picking the wrong file was an avoidable risk. [CI](../.github/workflows/ci.yml) now runs the production app and offline browser tests, checks file sizes and retains the exact pair with SHA-256 hashes. The [release workflow](../.github/workflows/release.yml) verifies the commit and files before an explicit publication step. I [rehearsed verification](https://github.com/HAIXIN-ZHANG/areascope/actions/runs/49350062726) without publishing a second version.
 
 ## The open question
 

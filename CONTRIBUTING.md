@@ -35,7 +35,7 @@ When a browser test fails, open the run's `playwright-failure` artifact within s
 
 ## Deploy the live demo
 
-On a push to `main`, [CI](.github/workflows/ci.yml) waits for both checks before deploying to [GitHub Pages](https://haixin-zhang.github.io/property-tracker/). The deployment job checks the branch tip and the two file hashes, then stages only `AreaScope-Demo.html` as `index.html`. Keep Pages set to **GitHub Actions**. Pull requests and manual CI runs cannot deploy.
+On a push to `main`, [CI](.github/workflows/ci.yml) waits for both checks before deploying to [GitHub Pages](https://haixin-zhang.github.io/areascope/). The deployment job checks the branch tip and the two file hashes, then stages only `AreaScope-Demo.html` as `index.html`. Keep Pages set to **GitHub Actions**. Pull requests and manual CI runs cannot deploy.
 
 To recover from a transient Pages failure, re-run the failed job for the current tip while its tested files are available. For an older commit, use a new reviewed change to `main`. Verify the live response against the demo hash in the CI summary. The site tracks main independently of versioned downloads.
 
@@ -51,7 +51,7 @@ To verify locally, download both HTML files and the checksum file from the same 
 
 ## Repository administration
 
-[Protect main](.github/rulesets/protect-main.json) is a reference configuration for the default branch. It blocks deletion and force pushes, requires a pull request and requires review discussions to be resolved. The approval count is zero so a solo maintainer can merge. GitHub enforces the [live ruleset](https://github.com/HAIXIN-ZHANG/property-tracker/rules/29483624) separately from the checked-in file. Updating the JSON alone does not change enforcement. GitHub automatically removes merged source branches. Auto-merge is off.
+[Protect main](.github/rulesets/protect-main.json) is a reference configuration for the default branch. It blocks deletion and force pushes, requires a pull request and requires review discussions to be resolved. The approval count is zero so a solo maintainer can merge. GitHub enforces the [live ruleset](https://github.com/HAIXIN-ZHANG/areascope/rules/29483624) separately from the checked-in file. Updating the JSON alone does not change enforcement. GitHub automatically removes merged source branches. Auto-merge is off.
 
 Both **Check** and **Browser workflows** must pass on the pull request before merging. The required source for both is GitHub Actions. No additional reviewer is required. Keep these job names stable. To rename a job, run the replacement alongside the old job, update the live ruleset and its reference, then remove the old job.
 
