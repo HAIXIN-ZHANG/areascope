@@ -33,6 +33,12 @@ The [CI workflow](.github/workflows/ci.yml) runs on pull requests to `main`, pus
 
 When a browser test fails, open the run's `playwright-failure` artifact within seven days. Inspect the HTML report, screenshot and trace. Open a downloaded trace locally with `pnpm exec playwright show-trace path/to/trace.zip`. Use only fictional records in tests.
 
+## Deploy the live demo
+
+On a push to `main`, [CI](.github/workflows/ci.yml) waits for both checks before deploying to [GitHub Pages](https://haixin-zhang.github.io/property-tracker/). The deployment job checks the branch tip and the two file hashes, then stages only `AreaScope-Demo.html` as `index.html`. Keep Pages set to **GitHub Actions**. Pull requests and manual CI runs cannot deploy.
+
+To recover from a transient Pages failure, re-run the failed job for the current tip while its tested files are available. For an older commit, use a new reviewed change to `main`. Verify the live response against the demo hash in the CI summary. The site tracks main independently of versioned downloads.
+
 ## Publish a release
 
 1. Wait for both jobs of **CI** on the intended `main` commit. The browser job uploads the tested HTML files and `SHA256SUMS` as `areascope-<commit>` for 14 days. If the artifact expired, run **CI** again on `main`.

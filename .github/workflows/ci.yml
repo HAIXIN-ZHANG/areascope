@@ -68,3 +68,42 @@ jobs:
           if-no-files-found: error
           overwrite: true
           retention-days: 14
+
+  pages:
+    name: Publish live demo
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [check, browser]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Refuse to deploy an outdated main commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+      - name: Download the tested files from this run
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: areascope-${{ github.sha }}
+          path: dist
+      - name: Stage only the tested fictional demo
+        run: |
+          (cd dist && sha256sum AreaScope-Demo.html AreaScope.html | diff -u SHA256SUMS -)
+          mkdir "$RUNNER_TEMP/demo"
+          cp dist/AreaScope-Demo.html "$RUNNER_TEMP/demo/index.html"
+      - name: Package the demo for Pages
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ${{ runner.temp }}/demo
+          name: demo-${{ github.run_attempt }}
+      - name: Deploy the demo
+        id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        with:
+          artifact_name: demo-${{ github.run_attempt }}
