@@ -75,7 +75,7 @@ export async function recordDemo(browser, url, media) {
     await hold(3);
     await caption("Paperbark Road has three bedrooms. Its price is still unknown.");
     await hold(6);
-    await caption("Explore three fictional homes at haixin-zhang.github.io/property-tracker/");
+    await caption("Explore three fictional homes at haixin-zhang.github.io/areascope/");
     await hold(4);
     await context.close();
     const path = media + "/demo.webm";
