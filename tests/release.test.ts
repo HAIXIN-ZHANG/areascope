@@ -31,6 +31,10 @@ test("README offers a browser download and a local WebM poster without localhost
   const readme = readFileSync("README.md", "utf8");
   const first = readme.split("<picture>")[0];
   expect(first).toContain("## Try it without installing");
+  expect(first).toContain("](https://haixin-zhang.github.io/property-tracker/)");
+  expect(first).toContain("](docs/CASE_STUDY.md)");
+  for (const path of ["docs/CASE_STUDY.md", "docs/media/architecture.svg"])
+    expect(statSync(path).size).toBeGreaterThan(0);
   expect(first).toContain(
     "](https://github.com/HAIXIN-ZHANG/property-tracker/releases/latest/download/AreaScope-Demo.html)"
   );

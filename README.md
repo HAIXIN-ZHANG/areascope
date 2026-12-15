@@ -2,11 +2,13 @@
 
 **An offline notebook for Perth home buyers.** Take the original quotes, inspection notes and unanswered questions with you to the next home open.
 
+**[Open the live demo](https://haixin-zhang.github.io/property-tracker/)** · [Read the case study](docs/CASE_STUDY.md) · [See the architecture](docs/media/architecture.svg)
+
 An agent corrects a price from **$785,000 to $775,000**. A simple price history can make that look like a $10,000 discount. AreaScope keeps the original message and shows which figure the agent corrected.
 
 ## Try it without installing
 
-[Download AreaScope-Demo.html](https://github.com/HAIXIN-ZHANG/property-tracker/releases/latest/download/AreaScope-Demo.html) and open the file in a desktop browser. Explore three fictional homes offline. No account is required.
+Use fictional data in the live demo. It opens three sample homes without an account and saves edits in this browser. For an offline copy, [download AreaScope-Demo.html](https://github.com/HAIXIN-ZHANG/property-tracker/releases/latest/download/AreaScope-Demo.html) and open the file in a desktop browser. The demo site follows the latest main build. Downloads follow the latest release.
 
 [Start your own shortlist](https://github.com/HAIXIN-ZHANG/property-tracker/releases/latest/download/AreaScope.html) · [Release notes](https://github.com/HAIXIN-ZHANG/property-tracker/releases/latest) · [Watch the one-minute demo](docs/media/demo.webm)
 
@@ -19,7 +21,7 @@ The personal file stores data in your browser. Export a backup before moving it 
   <img src="docs/media/showcase.png" alt="AreaScope shows the same unresolved parking question in the desktop shortlist and the mobile inspection plan." />
 </picture>
 
-[Desktop detail](docs/screenshots/shortlist.png) · [Chinese interface](docs/screenshots/shortlist-zh.png) · [中文界面](docs/screenshots/shortlist-zh.png)
+[Desktop detail](docs/screenshots/shortlist.png) · [Phone](docs/screenshots/today.png) · [中文界面](docs/screenshots/shortlist-zh.png)
 
 ## Try the Wattle Lane inspection
 
@@ -30,7 +32,9 @@ The same email says the driveway is shared and there is no exclusive bay. The br
 3. **Take a note at the door.** In the [phone layout](docs/screenshots/today.png), open the 10:00 visit. Choose **Add inspection note** and link an observation to the question. Recording an observation leaves the question open.
 4. **Compare on desktop.** Set a three-bedroom minimum and a $750,000 budget. The guide for Paperbark Road stays unknown. **Reset** restores the fictional examples.
 
-[![Watch the demo. Review a new guide, inspect the original quote and compare homes against a budget.](docs/media/demo-poster.png)](docs/media/demo.webm)
+Returning on a different day? In the live phone demo, choose **Move demo visits to today** when the original visits have passed. This keeps your notes. **Reset** discards demo edits and restores both visits.
+
+[![Watch the demo. Check the original price, ask about parking and compare homes against a budget.](docs/media/demo-poster.png)](docs/media/demo.webm)
 
 ## Run locally
 

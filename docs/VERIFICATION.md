@@ -5,7 +5,7 @@
 Use the [local setup instructions](../CONTRIBUTING.md) and fictional data in a fresh browser profile. Run the commands in order from the repository root.
 
 1. `pnpm check` checks formatting, lint and TypeScript, runs Jest and builds the production app. The local run passed 104 tests in 4 suites. The build route table lists only `/`, `/_not-found` and `/demo`.
-2. `pnpm e2e` generates the portable files and runs Playwright against the production server on loopback port 3187 and the standalone files. All 37 Chromium tests passed locally.
+2. `pnpm e2e` generates the portable files and runs Playwright against the production server on loopback port 3187 and the standalone files. All 39 Chromium tests passed locally.
 
 The [five-home journey](../tests/e2e/buyer-journey.spec.ts) starts with an empty workspace. A buyer adds five homes, records agent updates, links conflicting sources, saves an inspection note, compares homes and passes on one. The buyer drafts an enquiry without sending it, records a reply, returns two simulated weeks later and transfers all five records to a clean profile.
 
@@ -59,14 +59,18 @@ Find these titles in the [domain tests](../src/lib/research/book.test.ts), [brow
 | Public guides separate buyer instructions from internal drafts and personal identifiers.                                        | `public review files exclude private drafts and personal identifiers`, `public guides keep internal workflow terms out of buyer documentation`                                                                                                                               |
 | The historical CLI replay keeps both sides of a dispute and displays the proposed price for approval.                           | `replay keeps both sides of the original dispute`, `a typed price must match its excerpt and the proposed field is visible before approval`, `a parking conflict never borrows a viewing from another property`                                                              |
 
+## Returning to the demo
+
+The web and portable tests named `returning to the … demo can move visits without losing notes` cross midnight from Sunday to Monday in Perth. They check that reloading leaves saved data alone, the Chinese action moves both visits, a linked note survives reopening, and an explicit reset returns to Today with fresh examples.
+
 ## Offline files
 
 Open each generated file in a fresh Chromium profile with networking disabled. Check for zero HTTP or HTTPS requests, including failed attempts. The demo test records outbound requests and checks that there is no link to the personal workspace. The personal file supports search, property reports and a separate sample workspace. Neither file needs a server.
 
 Run `pnpm verify:portable` after `pnpm e2e` to check each workspace, measure uncompressed bytes and generate `dist/SHA256SUMS`. See the [release procedure](../CONTRIBUTING.md#publish-a-release) for the dry run and download checks. The size budget allows at most 5% growth per file against the original portable build. The local results were within budget.
 
-- `dist/AreaScope-Demo.html` measured 335,134 bytes against 337,029 bytes (−0.56%).
-- `dist/AreaScope.html` measured 335,138 bytes against 337,033 bytes (−0.56%).
+- `dist/AreaScope-Demo.html` measured 336,368 bytes against 337,029 bytes (−0.20%).
+- `dist/AreaScope.html` measured 336,372 bytes against 337,033 bytes (−0.20%).
 
 The [desktop](screenshots/shortlist.png), [phone](screenshots/today.png) and [Chinese desktop](screenshots/shortlist-zh.png) views illustrate the [design checks](reviews/DESIGN_CHANGES_REPORT.md). The [light](media/showcase.png) and [dark](media/showcase-dark.png) compositions, [share image](../public/og.png), [poster](media/demo-poster.png) and [recording](media/demo.webm) are separate from the HTML files.
 

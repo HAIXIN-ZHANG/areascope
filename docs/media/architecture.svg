@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 620" role="img" aria-labelledby="title desc">
+  <title id="title">AreaScope architecture</title>
+  <desc id="desc">Next.js and two standalone HTML files render one React workspace. Only the fictional file goes to Pages. Shared domain rules validate records before per-mode browser storage and manual JSON transfer.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#477567"/>
+    </marker>
+    <style>
+      text {font: 17px system-ui, sans-serif; fill: #455653; text-anchor: middle}
+      .label {font-weight: 650; font-size: 21px; fill: #142c26}
+      .kicker {font-weight: 650; font-size: 14px; letter-spacing: 2px; fill: #286655; text-anchor: start}
+      .box {fill: white; stroke: #c7d6cf}
+      .arrow {stroke: #477567; stroke-width: 2; fill: none; marker-end: url(#arrow)}
+    </style>
+  </defs>
+  <rect width="920" height="620" rx="20" fill="#f4f6f3"/>
+  <text class="kicker" x="32" y="38">01   /   ENTRY POINTS</text>
+  <rect class="box" x="32" y="56" width="272" height="98" rx="12"/>
+  <text class="label" x="168" y="96">Next.js app</text>
+  <text x="168" y="127">Personal / or /demo</text>
+  <rect class="box" x="324" y="56" width="272" height="98" rx="12"/>
+  <text class="label" x="460" y="96">Personal HTML</text>
+  <text x="460" y="127">Offline · starts empty</text>
+  <rect class="box" x="616" y="56" width="272" height="98" rx="12"/>
+  <text class="label" x="752" y="96">Fictional demo HTML</text>
+  <text x="752" y="127">Offline or GitHub Pages</text>
+  <path class="arrow" d="M168 154v44"/>
+  <path class="arrow" d="M460 154v44"/>
+  <path class="arrow" d="M752 154v44"/>
+  <rect x="32" y="202" width="856" height="90" rx="12" fill="#144f43"/>
+  <text x="460" y="240" style="fill:white;font-size:23px;font-weight:650">Shared React workspace</text>
+  <text x="460" y="269" style="fill:#dceee7">Today · Shortlist · Checks · Compare · English and Chinese</text>
+  <path class="arrow" d="M460 292v44"/>
+  <rect class="box" x="32" y="340" width="856" height="92" rx="12"/>
+  <text class="label" x="460" y="378">Domain model and validation</text>
+  <text x="460" y="408">Quote matching · Correction history · Question status · Backup migration</text>
+  <path class="arrow" d="M460 432v68"/>
+  <text class="kicker" x="32" y="478">02   /   LOCAL DATA</text>
+  <rect class="box" x="32" y="504" width="534" height="90" rx="12"/>
+  <text class="label" x="299" y="541">Browser storage</text>
+  <text x="299" y="571">Separate keys for personal and demo records</text>
+  <path class="arrow" marker-start="url(#arrow)" d="M572 549h54"/>
+  <rect class="box" x="632" y="504" width="256" height="90" rx="12"/>
+  <text class="label" x="760" y="541">JSON backup</text>
+  <text x="760" y="571">Manual export / restore</text>
+</svg>
