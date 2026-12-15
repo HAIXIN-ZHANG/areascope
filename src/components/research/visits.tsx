@@ -57,12 +57,14 @@ function week(day: string) {
 }
 export function Visits({
   day,
+  moveVisits,
   setDay,
   page,
   homes,
   select
 }: {
   day: string;
+  moveVisits?: () => void;
   setDay: (day: string) => void;
   page: string;
   homes: Home[];
@@ -175,6 +177,19 @@ export function Visits({
               ? t("No upcoming home opens", "暂无看房日程")
               : t("No visits on this day", "当天没有看房")}
           </p>
+          {moveVisits && day === now && !schedule && (
+            <div className={cx(s.card(), s.stack)}>
+              <p>
+                {t(
+                  "The sample visits have passed. Keep your notes and move just the visits.",
+                  "示例看房日期已过。只调整看房日期，保留你的笔记。"
+                )}
+              </p>
+              <button className={s.button({ tone: "outline", size: "full" })} onClick={moveVisits}>
+                {t("Move demo visits to today", "将示例看房移至今天")}
+              </button>
+            </div>
+          )}
           {!schedule && later.length > 0 && (
             <>
               <h2>{t("Later this week", "本周后续看房")}</h2>

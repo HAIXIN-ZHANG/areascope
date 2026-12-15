@@ -867,3 +867,42 @@ test("an updated dash range shows both endpoints without a delta", async ({ page
   await expect(page.getByTestId("guide-range")).toContainText("$750,000 - $800,000");
   await expect(page.getByTestId("delta")).toHaveCount(0);
 });
+
+for (const surface of ["web", "portable"]) {
+  test(`returning to the ${surface} demo can move visits without losing notes`, async ({
+    page
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.clock.setFixedTime(new Date("2026-12-13T23:58:00+08:00"));
+    await page.goto(surface === "web" ? "/demo" : pathToFileURL("dist/AreaScope-Demo.html").href);
+    await button(page, "Open visit").first().click();
+    const question = await page.locator("[data-question] strong").first().innerText();
+    await button(page, "Add inspection note").click();
+    await page.getByLabel("Link to a question").selectOption({ label: question });
+    await saveEvidence(page, "Recheck the visitor parking sign.");
+    const saved = () => page.evaluate(() => localStorage.getItem("areascope:book:v1:demo"));
+    const before = await saved();
+    await page.clock.setFixedTime(new Date("2026-12-14T00:02:00+08:00"));
+    await page.reload();
+    await expect(page.getByText("No visits on this day")).toBeVisible();
+    expect(await saved()).toEqual(before);
+    const move = button(page, "Move demo visits to today");
+    await expect(move).toBeInViewport({ ratio: 1 });
+    await button(page, "中").click();
+    await button(page, "将示例看房移至今天").click();
+    await expect(button(page, "查看房源")).toHaveCount(2);
+    await page.reload();
+    await button(page, "EN").click();
+    await button(page, "Open visit").first().click();
+    await expect(page.locator("[data-question]").first().locator("..")).toContainText(
+      "Recheck the visitor parking sign."
+    );
+    await button(page, "Reset").click();
+    await button(page, "Reset demo").click();
+    await expect(page.getByRole("heading", { name: "Today", exact: true })).toBeVisible();
+    await expect(button(page, "Open visit")).toHaveCount(2);
+    await expect(move).toHaveCount(0);
+    await button(page, "Open visit").first().click();
+    await expect(page.getByText("Recheck the visitor parking sign.")).toHaveCount(0);
+  });
+}

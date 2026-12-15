@@ -15,7 +15,7 @@ import {
   enquiry,
   maxBytes
 } from "@/lib/research/book";
-import { initial } from "@/lib/research/demo";
+import { expiredDemoVisits, initial } from "@/lib/research/demo";
 import { TopNav, TabBar, Visits } from "./visits";
 import { useBook } from "./use-book";
 import { FullWidthButton } from "./controls";
@@ -223,7 +223,8 @@ export function Workspace({
         (prev) => (replace ? next : { ...prev, homes: next.homes }),
         replace ? "replace" : "edit"
       );
-      if (replace || !focus || !next.homes.some((h) => h.id === focus)) select("");
+      if (panel === "reset" && matchMedia("(max-width: 767px)").matches) go("today");
+      else if (replace || !focus || !next.homes.some((h) => h.id === focus)) select("");
       else if (
         panel === "new" ||
         !matches.some((h) => h.id === focus) ||
@@ -352,6 +353,25 @@ export function Workspace({
     clear();
   };
   const active = homes.filter((h) => h.stage !== "Passed");
+  const expired = expiredDemoVisits(book, today());
+  async function moveVisits() {
+    const day = today();
+    try {
+      await write((prev) => {
+        const slots = expiredDemoVisits(prev, day);
+        return {
+          ...prev,
+          homes: prev.homes.map((h) =>
+            slots.includes(h) ? { ...h, nextOpen: day + h.nextOpen!.slice(10) } : h
+          )
+        };
+      });
+      setVisitDay(day);
+      setNotice(t("Demo visits moved to today", "示例看房已移至今天"));
+    } catch {
+      fail(t("Could not update demo visits", "无法更新示例看房日程"));
+    }
+  }
   const due =
     (book.changesSinceExport ?? 0) >= (book.exportedAt ? 10 : 5) ||
     !!(book.exportedAt && Date.now() - Date.parse(book.exportedAt) > 7 * 86400000);
@@ -499,6 +519,7 @@ export function Workspace({
             <div className={s.detail}>
               <Visits
                 day={visitDay}
+                moveVisits={expired.length && !problem ? moveVisits : undefined}
                 setDay={setVisitDay}
                 page={page}
                 homes={active}

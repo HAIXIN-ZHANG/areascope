@@ -138,22 +138,33 @@ const examples: Home[] = [
     ]
   }
 ];
+const visitSlots = new Map([
+  ["demo-b", { time: "T10:00:00+08:00", action: "Ask for the parking plan." }],
+  ["demo-c", { time: "T11:30:00+08:00", action: "Check the school intake area." }]
+]);
+
 export function initial(mode: Mode): Book {
   return {
     version: 2,
     mode,
     homes:
       mode === "demo"
-        ? examples.map((h, i) =>
-            i === 1
-              ? h
-              : {
-                  ...h,
-                  nextOpen: today() + (i === 0 ? "T10:00:00+08:00" : "T11:30:00+08:00"),
-                  nextAction:
-                    i === 0 ? "Ask for the parking plan." : "Check the school intake area."
-                }
-          )
+        ? examples.map((h) => {
+            const slot = visitSlots.get(h.id);
+            return slot ? { ...h, nextOpen: today() + slot.time, nextAction: slot.action } : h;
+          })
         : []
   };
+}
+
+// Offer only expired fixture slots. Keep the buyer's own visits and edited times.
+export function expiredDemoVisits(book: Book, day: string) {
+  if (book.mode !== "demo") return [];
+  return book.homes.filter(
+    (h) =>
+      h.stage !== "Passed" &&
+      h.nextOpen &&
+      h.nextOpen.slice(0, 10) < day &&
+      h.nextOpen.slice(10) === visitSlots.get(h.id)?.time
+  );
 }
