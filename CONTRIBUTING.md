@@ -55,7 +55,7 @@ To verify locally, download both HTML files and the checksum file from the same 
 
 Both **Check** and **Browser workflows** must pass on the pull request before merging. The required source for both is GitHub Actions. No additional reviewer is required. Keep these job names stable. To rename a job, run the replacement alongside the old job, update the live ruleset and its reference, then remove the old job.
 
-## Reproduce the portfolio media
+## Reproduce the README media
 
 Run `pnpm showcase` with Playwright Chromium available. It builds the portable files and captures the standalone fictional demo with the clock fixed to a Monday in Perth. The two device compositions use the same light UI. Set `NEXT_PUBLIC_SITE_URL` before building for a public origin. Local builds use a relative image URL.
 
